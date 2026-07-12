@@ -1,20 +1,26 @@
-# Freel Dev Kit
+# GUD COFI
 
-Reusable Astro starter for building static websites for local businesses.
-Edit configuration, content, and assets — not components.
+Digital menu site for **GUD COFI**, a cafetería in Ciudad del Carmen, Campeche.
+Built on the internal Freel Dev Kit Astro starter. This repo is independent —
+it does not track the template's remote.
+
+**Start here:** [`docs/product-brief.md`](docs/product-brief.md) for the MVP
+scope, [`docs/discovery.md`](docs/discovery.md) for confirmed business facts
+(and open conflicts marked "Pendiente de validar"), and
+[`handoff.md`](handoff.md) for the current implementation state.
 
 ## What this is
 
-An internal development kit for freelance web delivery. It supports:
-
-- **Tier 1**: Digital menus for food businesses (taquerías, fondas, cafeterías)
-- **Tier 2**: Professional landing pages for local services (psychologists, dentists, salons, bakeries)
+A static digital menu (Tier 1: 480px-max menu layout, no header nav) built
+with the Freel Dev Kit — an internal starter for local-business sites. Only
+technical implementation lives here; business process and client discovery
+live in `docs/`.
 
 ## What this is NOT
 
 - Not a CMS, SaaS, page builder, or multi-tenant platform
 - Not a published design system or framework
-- Business process, sales, and client discovery live in Notion, not here
+- Not the final designed UI yet — see `handoff.md` for what's pending
 
 ## Quick start
 
@@ -37,6 +43,8 @@ docker compose up  # http://localhost:4321
 ## Project structure
 
 ```
+docs/                     # Sources of truth: discovery, buyer persona, product brief, decisions
+src/content/menu.json     # Normalized menu data (source; see handoff.md for render status)
 project/                  # Per-client — edit this for each site
   manifest.ts             # Source of truth: business info, theme, sections, SEO
   content/                # Content files (JSON + Markdown)
@@ -68,14 +76,18 @@ src/
   pages/
     index.astro           # Dynamic section renderer
 
-demos/                    # Demo configurations for reference
+demos/                    # Reference demos (gitignored in this client repo)
   psicologia/             # Psychology practice demo
   panaderia/              # Bakery demo
 scripts/
-  use-demo.sh             # Switch between demos
+  use-demo.sh             # Switch between demos (destructive — do not run against GUD COFI's real content)
 ```
 
-## Creating a new client site
+## Creating a new client site (kit-level reference)
+
+The steps below describe how the underlying kit works in general. GUD COFI's
+`project/` is already populated with real content — do not re-run
+`use-demo.sh` here.
 
 1. Copy an existing demo into `project/`:
    ```bash
