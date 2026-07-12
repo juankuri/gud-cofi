@@ -1,0 +1,112 @@
+---
+import { getManifest } from '../../utils/manifest';
+import WhatsAppCTA from '../ui/WhatsAppCTA.astro';
+
+const manifest = getManifest();
+const { business } = manifest;
+const hasImage = Boolean(business.image);
+---
+
+<section class={`hero section ${hasImage ? 'hero--with-image' : ''}`} aria-labelledby="hero-heading">
+  <div class="container hero__inner">
+    {hasImage && (
+      <img
+        class="hero__image"
+        src={business.image}
+        alt=""
+        loading="eager"
+        decoding="async"
+        width="800"
+        height="600"
+      />
+    )}
+    <div class="hero__content">
+      <h1 id="hero-heading" class="hero__title">{business.name}</h1>
+      <p class="hero__tagline">{business.tagline}</p>
+      <p class="hero__description">{business.description}</p>
+      <div class="hero__actions">
+        <WhatsAppCTA />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: var(--space-4xl);
+    background-color: var(--color-bg-alt);
+  }
+
+  .hero__inner {
+    text-align: center;
+  }
+
+  .hero__image {
+    width: 100%;
+    max-width: 28rem;
+    margin-inline: auto;
+    margin-bottom: var(--space-xl);
+    border-radius: var(--radius-lg);
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .hero__content {
+    max-width: 42rem;
+    margin-inline: auto;
+  }
+
+  .hero__title {
+    font-size: var(--text-4xl);
+    margin-bottom: var(--space-sm);
+  }
+
+  .hero__tagline {
+    font-size: var(--text-xl);
+    color: var(--color-primary);
+    margin-bottom: var(--space-lg);
+    max-width: none;
+  }
+
+  .hero__description {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+    margin-inline: auto;
+    margin-bottom: var(--space-xl);
+  }
+
+  .hero__actions {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-md);
+  }
+
+  @media (min-width: 768px) {
+    .hero--with-image .hero__inner {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3xl);
+      text-align: left;
+    }
+
+    .hero--with-image .hero__image {
+      flex: 1;
+      max-width: none;
+      margin-bottom: 0;
+    }
+
+    .hero--with-image .hero__content {
+      flex: 1;
+      margin-inline: 0;
+    }
+
+    .hero--with-image .hero__tagline,
+    .hero--with-image .hero__description {
+      margin-inline: 0;
+    }
+
+    .hero--with-image .hero__actions {
+      justify-content: flex-start;
+    }
+  }
+</style>

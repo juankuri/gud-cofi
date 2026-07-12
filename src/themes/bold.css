@@ -1,0 +1,26 @@
+/* Bold Modern theme
+   Tight spacing, high contrast, brutalist edges.
+   Monospace-inspired heading, system sans body. */
+
+:root[data-theme='bold'] {
+  --font-heading: 'Courier New', Courier, monospace;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-full: 0;
+
+  --color-bg-alt: #f0f0f0;
+  --color-border: #1a1a1a;
+  --color-card-bg: #ffffff;
+
+  --border-width: 2px;
+  --shadow-sm: 3px 3px 0 var(--color-border);
+  --shadow-md: 6px 6px 0 var(--color-border);
+
+  --space-3xl: 3rem;
+  --space-4xl: 4.5rem;
+
+  --text-4xl: clamp(2.5rem, 2rem + 2.5vw, 3.75rem);
+}

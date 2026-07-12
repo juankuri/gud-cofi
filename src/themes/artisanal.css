@@ -1,0 +1,20 @@
+/* Warm Artisanal theme
+   Rounded, inviting, warm tones.
+   Serif heading, soft shapes. */
+
+:root[data-theme='artisanal'] {
+  --font-heading: Georgia, 'Times New Roman', serif;
+  --font-body: Georgia, 'Times New Roman', serif;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  --color-bg-alt: #faf6f1;
+  --color-border: #e8ddd0;
+  --color-card-bg: #fffaf5;
+
+  --border-width: 1px;
+  --shadow-sm: 0 2px 8px rgba(139, 105, 20, 0.08);
+  --shadow-md: 0 10px 30px rgba(139, 105, 20, 0.14);
+}
