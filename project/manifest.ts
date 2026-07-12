@@ -1,66 +1,73 @@
 import type { ProjectManifest } from '../src/types/manifest';
 
+// Datos confirmados en docs/discovery.md. Campos sin dato confirmado se
+// dejan pendientes ahí (docs/discovery.md) en vez de inventarse aquí.
 export const manifest: ProjectManifest = {
   project: {
-    id: 'demo-tonalli',
+    id: 'gud-cofi',
     tier: 'menu',
   },
 
   business: {
-    name: 'Tonalli',
-    tagline: 'Café de especialidad · Tostado artesanal',
+    name: 'GUD COFI',
+    // Propuesta de valor confirmada (docs/discovery.md). El "territorio de
+    // marca" ("Tu lugar GUD para...") es una propuesta aún no aprobada por
+    // el cliente — no se usa como tagline hasta validarse.
+    tagline: 'Cafetería en Ciudad del Carmen',
     description:
-      'Café de especialidad tostado artesanalmente en Guadalajara. Granos de origen seleccionados y preparaciones de autor.',
+      'GUD COFI ofrece café de calidad real en un ambiente cálido y cercano, donde las personas pueden disfrutar una buena bebida, trabajar, conversar o compartir con amigos.',
   },
 
   contact: {
+    // Pendiente de validar: no se confirma si WhatsApp usa el mismo número
+    // que el teléfono (docs/discovery.md). Se usa el teléfono confirmado
+    // como mejor dato disponible hasta que se valide.
     whatsapp: {
-      number: '5213300000000',
+      number: '529382555879',
       message: 'Hola, me gustaría hacer un pedido.',
     },
-    phone: '+52 33 0000 0000',
+    phone: '+52 938 255 5879',
   },
 
   location: {
-    address: 'Av. Chapultepec 200, Col. Americana, Guadalajara, Jalisco',
-    googleMapsUrl: 'https://maps.google.com/?q=Av+Chapultepec+200+Guadalajara',
+    // Dirección más completa de docs/discovery.md; hay una versión corta en
+    // conflicto proveniente de la exportación de Google Maps (ver docs).
+    address:
+      'Frente a Unidad Deportiva, Avenida Nardos esquina Margarita, Puente de la Unidad, 24154, Ciudad del Carmen, Campeche, México',
+    googleMapsUrl:
+      'https://www.google.com/maps/place/GUD+COFI,+cafetería./@18.6580931,-91.7995882,17z',
   },
 
   social: {
-    instagram: 'https://instagram.com/demo',
-    facebook: 'https://facebook.com/demo',
+    instagram: 'https://instagram.com/gudcofi_cafeteria',
+    facebook: 'https://www.facebook.com/goodcoffeecafeteria',
   },
 
   theme: {
     preset: 'artisanal',
-    tokens: {
-      colorPrimary: '#2D5A3D',
-      colorAccent: '#C8956C',
-    },
   },
 
   seo: {
-    title: 'Tonalli — Café de Especialidad en Guadalajara',
+    title: 'GUD COFI — Menú Digital',
     description:
-      'Café de especialidad tostado artesanalmente. Menú de bebidas, alimentos y repostería. Guadalajara.',
-    canonicalUrl: 'https://demo-tonalli.example.com',
+      'Menú digital de GUD COFI, cafetería en Ciudad del Carmen, Campeche. Bebidas calientes, frías, frappés y alimentos.',
     locale: 'es-MX',
   },
 
   sections: [
     { id: 'hero' },
     { id: 'category-nav' },
-    { id: 'featured-products', heading: 'Recomendados' },
     { id: 'product-menu', heading: 'Nuestro Menú' },
     { id: 'gallery' },
     { id: 'schedule', heading: 'Horario' },
-    { id: 'contact', subtitle: 'Haz tu pedido' },
+    { id: 'contact', subtitle: 'Visítanos o pide a domicilio' },
   ],
 
   cta: {
     primary: {
-      label: 'Pedir por WhatsApp',
-      type: 'whatsapp',
+      label: 'Cómo llegar',
+      type: 'link',
+      url: 'https://www.google.com/maps/place/GUD+COFI,+cafetería./@18.6580931,-91.7995882,17z',
     },
   },
 };

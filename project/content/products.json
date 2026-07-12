@@ -1,43 +1,88 @@
 [
   {
-    "name": "Café",
-    "note": "Todos nuestros cafés se preparan con grano de especialidad tostado en casa",
+    "name": "Bebidas Calientes",
     "products": [
-      { "name": "Americano", "price": "$45", "description": "Espresso doble con agua caliente" },
-      { "name": "Latte", "price": "$60", "description": "Espresso con leche vaporizada", "featured": true, "badge": "Popular" },
-      { "name": "Cappuccino", "price": "$55", "description": "Espresso, leche vaporizada y espuma" },
-      { "name": "Mocha", "price": "$65", "description": "Espresso, chocolate y leche vaporizada" },
-      { "name": "Cold Brew", "price": "$55", "description": "Café de extracción en frío 12hrs", "featured": true, "badge": "Recomendado" },
-      { "name": "Matcha Latte", "price": "$70", "description": "Matcha ceremonial con leche", "featured": true, "badge": "Nuevo" }
+      { "name": "Espresso", "price": "$55" },
+      { "name": "Americano", "price": "$68" },
+      { "name": "Cappuccino", "price": "$105" },
+      { "name": "Latte", "price": "$105" },
+      { "name": "Cappuccino Especial (Crema Irlandesa)", "price": "$115" },
+      { "name": "Cappuccino Especial (Vainilla)", "price": "$115" },
+      { "name": "Cappuccino Especial (Caramelo)", "price": "$115" },
+      { "name": "Cappuccino Especial (Avellana)", "price": "$115" },
+      { "name": "Latte Especial (Crema Irlandesa)", "price": "$115" },
+      { "name": "Latte Especial (Vainilla)", "price": "$115" },
+      { "name": "Latte Especial (Caramelo)", "price": "$115" },
+      { "name": "Latte Especial (Avellana)", "price": "$115" },
+      { "name": "Mocaccino", "price": "$134" },
+      { "name": "Taro Latte", "price": "$134" },
+      { "name": "Matcha Latte", "price": "$134" },
+      { "name": "Mazapán Latte", "price": "$139" },
+      { "name": "Chocolate", "price": "$112" },
+      { "name": "Chocolate Blanco", "price": "$115" },
+      { "name": "Tisana de Frutos Rojos", "price": "$115" },
+      { "name": "Té de Manzanilla", "price": "$55" },
+      { "name": "Té de Canela a la Manzana", "price": "$55" },
+      { "name": "Té de Cinnamon Apple Chai", "price": "$55" },
+      { "name": "Té de Exotic Tropical Frutos", "price": "$55" },
+      { "name": "Té de Mango Green Tea Chai", "price": "$55" },
+      { "name": "Té Matcha Green Tea Mint", "price": "$55" }
     ]
   },
   {
-    "name": "Bebidas frías",
+    "name": "Bebidas Frías",
+    "note": "Nombres normalizados: se removió el sufijo \"GD\" de la fuente original (ver docs/decisions.md).",
     "products": [
-      { "name": "Limonada de la casa", "price": "$40" },
-      { "name": "Agua de horchata", "price": "$35" },
-      { "name": "Smoothie de frutos rojos", "price": "$65" },
-      { "name": "Té helado", "price": "$40" }
+      { "name": "Americano", "price": "$85" },
+      { "name": "Iced Latte", "price": "$125" },
+      { "name": "Iced Latte (Crema Irlandesa)", "price": "$135" },
+      { "name": "Iced Latte (Vainilla)", "price": "$135" },
+      { "name": "Iced Latte (Caramelo)", "price": "$135" },
+      { "name": "Iced Latte (Avellana)", "price": "$135" },
+      { "name": "Iced Mocaccino", "price": "$135" },
+      { "name": "Iced Taro Latte", "price": "$134" },
+      { "name": "Iced Matcha Latte", "price": "$134" },
+      { "name": "Iced Mazapán Latte", "price": "$139" },
+      { "name": "Chocolate Frío", "price": "$112" },
+      { "name": "Chocolate Blanco Frío", "price": "$112" },
+      { "name": "Malteada de Chocolate", "price": "$129" },
+      { "name": "Malteada de Vainilla", "price": "$129" },
+      { "name": "Smoothie de Mango", "price": "$99" },
+      { "name": "Smoothie de Frutos Rojos", "price": "$99" },
+      { "name": "Tisana de Frutos Rojos", "price": "$119" },
+      { "name": "Agua Natural", "price": "$31" },
+      { "name": "Coca-Cola", "price": "$39" },
+      { "name": "Agua Mineral", "price": "$39" }
+    ]
+  },
+  {
+    "name": "Frappés",
+    "note": "Nombres normalizados: se removió el sufijo \"GD\" de la fuente original (ver docs/decisions.md).",
+    "products": [
+      { "name": "Frappé de Baileys", "price": "$165" },
+      { "name": "Frappé de Café (Clásico)", "price": "$129" },
+      { "name": "Frappé de Cajeta", "price": "$129" },
+      { "name": "Frappé de Caramelo", "price": "$129" },
+      { "name": "Frappé de Chocolate", "price": "$119" },
+      { "name": "Frappé de Chocolate Blanco", "price": "$129" },
+      { "name": "Frappé de Taro", "price": "$134" },
+      { "name": "Frappé de Cookie Taro", "price": "$139" },
+      { "name": "Frappé de Ferrero", "price": "$145" },
+      { "name": "Frappé de Fresas con Crema", "price": "$145" },
+      { "name": "Frappé de Matcha", "price": "$135" },
+      { "name": "Frappé de Mazapán", "price": "$139" },
+      { "name": "Frappé de Mocaccino", "price": "$135" },
+      { "name": "Frappé de Oreo", "price": "$139" },
+      { "name": "Frappé de Rompope", "price": "$145" },
+      { "name": "Frappé de Vainilla", "price": "$119" }
     ]
   },
   {
     "name": "Alimentos",
-    "description": "Preparados frescos cada mañana",
+    "note": "Discovery menciona también \"Bocadillos, Aperitivos, Postres\" pero no tienen precio ni producto confirmado — pendiente de validar.",
     "products": [
-      { "name": "Tostada de aguacate", "price": "$85", "description": "Pan artesanal, aguacate, huevo pochado" },
-      { "name": "Croissant de jamón y queso", "price": "$65" },
-      { "name": "Bowl de açaí", "price": "$95", "description": "Açaí, granola, frutas frescas" },
-      { "name": "Sandwich club", "price": "$90", "description": "Pollo, tocino, lechuga, tomate" }
-    ]
-  },
-  {
-    "name": "Repostería",
-    "note": "Horneado del día — disponibilidad limitada",
-    "products": [
-      { "name": "Brownie", "price": "$45" },
-      { "name": "Galleta de chispas", "price": "$35" },
-      { "name": "Rol de canela", "price": "$55", "featured": true, "badge": "Favorito" },
-      { "name": "Pay de queso", "price": "$60" }
+      { "name": "Croissant", "price": "$99" },
+      { "name": "Chapata", "price": "$145" }
     ]
   }
 ]

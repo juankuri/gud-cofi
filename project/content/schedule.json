@@ -1,5 +1,5 @@
 [
-  { "day": "Lunes a Viernes", "hours": "7:00 — 21:00" },
-  { "day": "Sábado", "hours": "8:00 — 22:00" },
-  { "day": "Domingo", "hours": "8:00 — 18:00" }
+  { "day": "Lunes a Sábado", "hours": "8:00 AM – 10:00 PM" },
+  { "day": "Domingo", "hours": "4:00 PM – 10:00 PM" },
+  { "day": "Nota", "hours": "Horario pendiente de confirmar — ver docs/discovery.md (conflicto con otra fuente)" }
 ]
