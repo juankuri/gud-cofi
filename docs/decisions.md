@@ -130,3 +130,34 @@ Nuevo `src/core/utils/schedule.ts`: parser genérico de los patrones de texto li
 - Confirmar si el sufijo "GD" del listado de Uber Eats debe reflejarse en el menú del sitio (ver sección anterior de esta misma decisión).
 - Revisar accesibilidad y contraste del preset `dark` con herramientas dedicadas (se ajustó manualmente el contraste de `.btn--primary`/`.menu-item__badge`, pero no se corrió una auditoría automatizada).
 - Probar el flujo completo en un dispositivo móvil real (esta sesión verificó en `pnpm dev` + inspección de HTML generado, no en un navegador real).
+
+## Sesión de UI/UX — logo, imágenes de producto, rediseño del menú (2026-07-12)
+
+Contexto confirmado por el cliente: el producto es un **menú para escanear con QR en la mesa del negocio** (dine-in, no delivery). Prioridad: que el comensal vea rápido, fácil, intuitivo, atractivo y alineado a marca para decidir qué pedir. Guías aplicadas: Jakob's law (patrones familiares de apps de comida), heurísticas de Nielsen (reconocer > recordar, minimalismo, visibilidad de estado), y WCAG (contraste AA, targets táctiles).
+
+### Inversión del logo + mascota compacta
+
+El `logo.svg` original era un knockout negro (marco negro + detalles faciales, con la taza y el wordmark como huecos transparentes) — invisible sobre el tema oscuro. Se reconstruyó con una **máscara SVG**: el arte negro original enmascara un rectángulo crema, así la taza + "GUD COFI" quedan en crema sobre fondo transparente, con ojos/boca/vapor recortados (se ven como el fondo oscuro). Verificado con render de Chrome headless.
+
+Se agregó `project/assets/logo-mark.svg` — variante solo-taza (viewBox recortado a la mascota, sin wordmark) para espacios compactos. `BusinessIdentity` ganó un slot opcional `logoMark` (genérico: lockup completo + marca compacta es un setup común), que `MenuHeader` usa con fallback a `logo`. El header ya no duplica el wordmark junto al texto del nombre.
+
+**Nota:** `project/assets/logo.svg` sigue siendo un trazo monocromático (el color crema `#EDE0C8` se horneó en la inversión, aproximado del brand). Pendiente validar contra la paleta oficial.
+
+### Imágenes de producto (placeholders ilustrados)
+
+El cliente indicó que las fotos reales están en su Instagram, que está detrás de login y no se puede extraer de forma confiable. Se decidió **no** usar fotos de IA ni scrapear. En su lugar se crearon 4 ilustraciones placeholder en la paleta de marca (`hot-drink`, `cold-drink`, `frappe`, `food` en `project/assets/products/`) — claramente decorativas, no fotos falsas — cableadas vía el campo `image` al producto destacado/base de cada categoría, cada uno con una descripción breve en la voz de marca. Para reemplazarlas con fotos reales, basta dejar los archivos en las mismas rutas.
+
+### Rediseño del menú para escaneo rápido
+
+`ProductMenu.astro`: los productos con `image` se renderizan como **tarjeta visual** (miniatura + nombre + descripción + precio, patrón familiar de apps de delivery); el resto como **filas compactas** escaneables. Precios y badges mantienen contraste AA en el tema oscuro. `FeaturedProducts` ("Los Favoritos") ganó borde para definición. Se modernizó el ícono de compartir (caja + flecha, el glyph móvil reconocible) que el cliente marcó como desactualizado.
+
+### Correcciones de contenido de cara al cliente
+
+- Se quitaron las notas internas de desarrollo (`"se removió el sufijo GD…"`) que se estaban **mostrando al comensal** en el menú — no eran contenido público. La razón sigue documentada aquí, no en el menú.
+- Se retiró la sección `gallery` de `manifest.sections`: sin fotos reales de ambiente, los placeholders grises "Placeholder N" restaban en un menú de cara al cliente. Re-agregar cuando el cliente entregue fotos del local.
+
+### Pendientes de esta sesión
+
+- Reemplazar los placeholders ilustrados con fotos reales de producto (del Instagram del cliente o sesión fotográfica).
+- Re-incorporar `gallery` con fotos reales del local.
+- Extender imágenes al resto de productos (esta sesión cubrió el destacado/base por categoría, como se acordó).

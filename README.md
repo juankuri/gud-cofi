@@ -56,7 +56,11 @@ project/                  # Per-client — edit this for each site
     products.json         # Tier 1 only
     faq.md
     about.md
-  assets/                 # Client images (logo, hero, gallery)
+  assets/                 # Client images, served from the site root (publicDir)
+    logo.svg              # Full logo lockup
+    logo-mark.svg         # Compact icon-only mark (optional; used by MenuHeader)
+    products/             # Per-product images referenced by products.json `image`
+    fonts/                # Self-hosted heading-{600,700}.woff2 (optional, see Themes)
 
 src/
   core/                   # Reusable — do not edit per client
