@@ -8,6 +8,9 @@ export interface BusinessIdentity {
    * menu header. Falls back to `logo` when omitted. */
   logoMark?: string;
   image?: string;
+  /** Optional disclaimer shown at the end of the hero, styled deliberately
+   * "out of place" (e.g. demo/proposal watermark). Omit in production. */
+  disclaimer?: string;
 }
 
 export interface WhatsAppConfig {

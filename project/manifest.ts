@@ -24,6 +24,8 @@ export const manifest: ProjectManifest = {
       'Te ofrecemos un lugar tranquilo y cálido para venir a disfrutar de una buena bebida, conversar o compartir con amigos.',
     logo: '/logo.svg',
     logoMark: '/logo-mark.svg',
+    // Marca de agua de prototipo — quitar en producción.
+    disclaimer: 'Propuesta demostrativa no oficial',
   },
 
   contact: {

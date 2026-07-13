@@ -27,6 +27,9 @@ const hasImage = Boolean(business.image);
       <div class="hero__actions">
         <QuickActions items={[manifest.cta.primary]} />
       </div>
+      {business.disclaimer && (
+        <p class="hero__disclaimer">{business.disclaimer}</p>
+      )}
     </div>
   </div>
 </section>
@@ -79,6 +82,25 @@ const hasImage = Boolean(business.image);
     display: flex;
     justify-content: center;
     gap: var(--space-md);
+  }
+
+  /* Deliberately "out of place": a crooked demo stamp that clashes with the
+     polished brand so it reads as an unofficial/proposal watermark. */
+  .hero__disclaimer {
+    display: inline-block;
+    margin-top: var(--space-xl);
+    padding: 0.25rem 0.6rem;
+    font-family: 'Comic Sans MS', 'Courier New', monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #ff5a5a;
+    background: rgba(255, 90, 90, 0.08);
+    border: 2px dashed #ff5a5a;
+    border-radius: 3px;
+    transform: rotate(-4deg);
+    text-transform: uppercase;
+    max-width: none;
   }
 
   @media (min-width: 768px) {
