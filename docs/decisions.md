@@ -156,6 +156,13 @@ El cliente indicó que las fotos reales están en su Instagram, que está detrá
 - Se quitaron las notas internas de desarrollo (`"se removió el sufijo GD…"`) que se estaban **mostrando al comensal** en el menú — no eran contenido público. La razón sigue documentada aquí, no en el menú.
 - Se retiró la sección `gallery` de `manifest.sections`: sin fotos reales de ambiente, los placeholders grises "Placeholder N" restaban en un menú de cara al cliente. Re-agregar cuando el cliente entregue fotos del local.
 
+### Navegación del menú (ajuste tras feedback del cliente)
+
+- **Barra sticky unificada** (búsqueda + chips de categoría): `CategoryNav` pasó de ser solo los chips a una barra-herramienta que combina el buscador (con lupa) y los chips, pegada bajo el `MenuHeader`. Se eligió **una sola barra** en vez de apilar 3 stickies (header + chips + buscador), que en un teléfono comerían demasiada pantalla. El JS de búsqueda se movió aquí; `ProductMenu` ya no tiene buscador propio.
+- **Categorías colapsadas por defecto** (`<details>` sin `open`): el menú abre en forma compacta y escaneable; tocar la categoría o su chip la expande (el chip fuerza `open`). `scroll-margin-top` compensa el offset de la barra sticky al saltar por ancla.
+- **Principales primero dentro de cada categoría**: orden estable que lleva los productos con imagen (destacados/base) al inicio de su categoría.
+- Se reordenaron las secciones para que "Los Favoritos" quede antes de la barra, pegando la barra sticky al menú que controla.
+
 ### Pendientes de esta sesión
 
 - Reemplazar los placeholders ilustrados con fotos reales de producto (del Instagram del cliente o sesión fotográfica).
