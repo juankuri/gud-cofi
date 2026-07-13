@@ -14,7 +14,7 @@
         "name": "Cappuccino",
         "description": "Espresso con leche cremosa y espuma. Un clásico que nunca falla.",
         "price": "$105",
-        "image": "/products/hot-drink.svg",
+        "image": "/products/coffee.svg",
         "featured": true,
         "badge": "Favorito"
       },
@@ -34,7 +34,7 @@
         "name": "Cappuccino Especial (Caramelo)",
         "description": "Cappuccino con un toque dulce de caramelo.",
         "price": "$115",
-        "image": "/products/hot-drink.svg",
+        "image": "/products/coffee.svg",
         "featured": true,
         "badge": "Favorito"
       },
@@ -62,7 +62,7 @@
         "name": "Mocaccino",
         "description": "Café y chocolate en equilibrio, para los golosos.",
         "price": "$134",
-        "image": "/products/hot-drink.svg",
+        "image": "/products/coffee.svg",
         "featured": true,
         "badge": "Favorito"
       },
@@ -70,7 +70,7 @@
         "name": "Taro Latte",
         "description": "Latte de taro, dulce y con ese color que enamora.",
         "price": "$134",
-        "image": "/products/hot-drink.svg",
+        "image": "/products/coffee.svg",
         "featured": true,
         "badge": "Favorito"
       },
@@ -155,7 +155,7 @@
         "name": "Iced Taro Latte",
         "description": "Taro bien frío, cremoso y refrescante.",
         "price": "$134",
-        "image": "/products/cold-drink.svg",
+        "image": "/products/coffee.svg",
         "featured": true,
         "badge": "Favorito"
       },
@@ -183,7 +183,7 @@
         "name": "Malteada de Vainilla",
         "description": "Malteada cremosa de vainilla, para consentirte.",
         "price": "$129",
-        "image": "/products/cold-drink.svg",
+        "image": "/products/coffee.svg",
         "featured": true,
         "badge": "Favorito"
       },
@@ -224,7 +224,7 @@
         "name": "Frappé de Café (Clásico)",
         "description": "Frappé de café de verdad, batido con hielo y bien cremoso.",
         "price": "$129",
-        "image": "/products/frappe.svg"
+        "image": "/products/coffee.svg"
       },
       {
         "name": "Frappé de Cajeta",
@@ -291,7 +291,7 @@
         "name": "Croissant",
         "description": "Crujiente por fuera, suave por dentro.",
         "price": "$99",
-        "image": "/products/food.svg",
+        "image": "/products/coffee.svg",
         "featured": true,
         "badge": "Favorito"
       },

@@ -168,3 +168,19 @@ El cliente indicó que las fotos reales están en su Instagram, que está detrá
 - Reemplazar los placeholders ilustrados con fotos reales de producto (del Instagram del cliente o sesión fotográfica).
 - Re-incorporar `gallery` con fotos reales del local.
 - Extender imágenes al resto de productos (esta sesión cubrió el destacado/base por categoría, como se acordó).
+
+## Ajustes de prototipo para el cliente (2026-07-13)
+
+Ronda de cambios pedidos por el cliente sobre la versión de menú:
+
+- **Google Maps**: se reemplazó la URL larga por el enlace corto oficial (`maps.app.goo.gl/q5ti73Cbxj39VGfs9`), que sí resuelve a la ficha del negocio.
+- **Placeholders de producto**: las 4 ilustraciones hechas a mano se descartaron (al cliente no le gustaron). Se reemplazaron por un placeholder simple con el ícono de café de Lucide (librería open-source) sobre un tile de marca — `project/assets/products/coffee.svg`. Todos los productos con imagen lo usan en esta versión.
+- **Iconos**: el set de `QuickActions` pasó a iconos de trazo (Lucide/Tabler) para consistencia. "Pedir a domicilio" usa la motito de Tabler; se modernizó también compartir/mapa/instagram. Se eliminó el CTA "Llamar" del menú (el teléfono sigue como texto en Contacto).
+- **Footer**: los links de texto se cambiaron por los logos de las apps (Instagram, Facebook, Uber Eats — glifos de simple-icons).
+- **Copy del hero**: tagline y descripción aprobados por el cliente ("Tu cafetería en Ciudad del Carmen" / "Te ofrecemos un lugar tranquilo y cálido…").
+- **Trust**: se quitó el stat "Ticket promedio $100–200"; queda solo la calificación.
+- **Dirección duplicada**: `ScheduleCard` ya no muestra la dirección (aparecía también en Contacto); la dirección vive solo en la sección Contacto. `ScheduleCard` quedó como card de solo horario.
+- **Layout de card** (preferencia del cliente): imagen a la izquierda, nombre + precio en una fila con línea punteada (leader), descripción y badge debajo. El leader punteado se aplicó también a las filas simples para un menú uniforme.
+
+### Versión 'fotos'
+El cliente pidió una versión más visual con fotos reales para mostrarle, guardada aparte como 'fotos' (rama git). Ver esa rama para la variante con imágenes reales.

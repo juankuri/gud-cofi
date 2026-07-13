@@ -6,11 +6,9 @@ import type { ProjectManifest } from '../src/types/manifest';
 // Constantes compartidas por más de un campo del manifest, para no repetir
 // el mismo valor en dos lugares (ej. Google Maps aparece en `location` y en
 // `cta.primary`; Uber Eats en `social` y en `cta.actions`).
-const GOOGLE_MAPS_URL =
-  'https://www.google.com/maps/place/GUD+COFI,+cafetería./@18.6580931,-91.7995882,17z';
+const GOOGLE_MAPS_URL = 'https://maps.app.goo.gl/q5ti73Cbxj39VGfs9';
 const UBER_EATS_URL = 'https://www.ubereats.com/mx/store/gud-cofi/yTd7EVX5X_G8DBoyHe3kKA';
 const INSTAGRAM_URL = 'https://instagram.com/gudcofi_cafeteria';
-const PHONE_TEL = 'tel:+529382555879';
 
 export const manifest: ProjectManifest = {
   project: {
@@ -20,12 +18,10 @@ export const manifest: ProjectManifest = {
 
   business: {
     name: 'GUD COFI',
-    // Propuesta de valor confirmada (docs/discovery.md). El "territorio de
-    // marca" ("Tu lugar GUD para...") es una propuesta aún no aprobada por
-    // el cliente — no se usa como tagline hasta validarse.
-    tagline: 'Cafetería en Ciudad del Carmen',
+    // Copy aprobado por el cliente (2026-07-13).
+    tagline: 'Tu cafetería en Ciudad del Carmen',
     description:
-      'GUD COFI ofrece café de calidad real en un ambiente cálido y cercano, donde las personas pueden disfrutar una buena bebida, trabajar, conversar o compartir con amigos.',
+      'Te ofrecemos un lugar tranquilo y cálido para venir a disfrutar de una buena bebida, conversar o compartir con amigos.',
     logo: '/logo.svg',
     logoMark: '/logo-mark.svg',
   },
@@ -104,7 +100,6 @@ export const manifest: ProjectManifest = {
     // (docs/decisions.md).
     actions: [
       { label: 'Pedir a domicilio', type: 'link', url: UBER_EATS_URL, icon: 'delivery' },
-      { label: 'Llamar', type: 'link', url: PHONE_TEL, icon: 'phone' },
       { label: 'Ver Instagram', type: 'link', url: INSTAGRAM_URL, icon: 'instagram' },
       { label: 'Compartir menú', type: 'share', icon: 'share' },
     ],
