@@ -4,64 +4,64 @@
     "products": [
       {
         "name": "Espresso",
-        "price": "$55"
+        "price": "$$"
       },
       {
         "name": "Americano",
-        "price": "$68"
+        "price": "$$"
       },
       {
         "name": "Cappuccino",
         "description": "Espresso con leche cremosa y espuma. Un clásico que nunca falla.",
-        "price": "$105",
+        "price": "$$",
         "image": "/products/coffee.svg",
         "featured": true,
         "badge": "Favorito"
       },
       {
         "name": "Latte",
-        "price": "$105"
+        "price": "$$"
       },
       {
         "name": "Cappuccino Especial (Crema Irlandesa)",
-        "price": "$115"
+        "price": "$$"
       },
       {
         "name": "Cappuccino Especial (Vainilla)",
-        "price": "$115"
+        "price": "$$"
       },
       {
         "name": "Cappuccino Especial (Caramelo)",
         "description": "Cappuccino con un toque dulce de caramelo.",
-        "price": "$115",
+        "price": "$$",
         "image": "/products/coffee.svg",
         "featured": true,
         "badge": "Favorito"
       },
       {
         "name": "Cappuccino Especial (Avellana)",
-        "price": "$115"
+        "price": "$$"
       },
       {
         "name": "Latte Especial (Crema Irlandesa)",
-        "price": "$115"
+        "price": "$$"
       },
       {
         "name": "Latte Especial (Vainilla)",
-        "price": "$115"
+        "price": "$$"
       },
       {
         "name": "Latte Especial (Caramelo)",
-        "price": "$115"
+        "price": "$$"
       },
       {
         "name": "Latte Especial (Avellana)",
-        "price": "$115"
+        "price": "$$"
       },
       {
         "name": "Mocaccino",
         "description": "Café y chocolate en equilibrio, para los golosos.",
-        "price": "$134",
+        "price": "$$",
         "image": "/products/coffee.svg",
         "featured": true,
         "badge": "Favorito"
@@ -69,54 +69,54 @@
       {
         "name": "Taro Latte",
         "description": "Latte de taro, dulce y con ese color que enamora.",
-        "price": "$134",
+        "price": "$$",
         "image": "/products/coffee.svg",
         "featured": true,
         "badge": "Favorito"
       },
       {
         "name": "Matcha Latte",
-        "price": "$134"
+        "price": "$$"
       },
       {
         "name": "Mazapán Latte",
-        "price": "$139"
+        "price": "$$"
       },
       {
         "name": "Chocolate",
-        "price": "$112"
+        "price": "$$"
       },
       {
         "name": "Chocolate Blanco",
-        "price": "$115"
+        "price": "$$"
       },
       {
         "name": "Tisana de Frutos Rojos",
-        "price": "$115"
+        "price": "$$"
       },
       {
         "name": "Té de Manzanilla",
-        "price": "$55"
+        "price": "$$"
       },
       {
         "name": "Té de Canela a la Manzana",
-        "price": "$55"
+        "price": "$$"
       },
       {
         "name": "Té de Cinnamon Apple Chai",
-        "price": "$55"
+        "price": "$$"
       },
       {
         "name": "Té de Exotic Tropical Frutos",
-        "price": "$55"
+        "price": "$$"
       },
       {
         "name": "Té de Mango Green Tea Chai",
-        "price": "$55"
+        "price": "$$"
       },
       {
         "name": "Té Matcha Green Tea Mint",
-        "price": "$55"
+        "price": "$$"
       }
     ]
   },
@@ -125,91 +125,91 @@
     "products": [
       {
         "name": "Americano",
-        "price": "$85"
+        "price": "$$"
       },
       {
         "name": "Iced Latte",
-        "price": "$125"
+        "price": "$$"
       },
       {
         "name": "Iced Latte (Crema Irlandesa)",
-        "price": "$135"
+        "price": "$$"
       },
       {
         "name": "Iced Latte (Vainilla)",
-        "price": "$135"
+        "price": "$$"
       },
       {
         "name": "Iced Latte (Caramelo)",
-        "price": "$135"
+        "price": "$$"
       },
       {
         "name": "Iced Latte (Avellana)",
-        "price": "$135"
+        "price": "$$"
       },
       {
         "name": "Iced Mocaccino",
-        "price": "$135"
+        "price": "$$"
       },
       {
         "name": "Iced Taro Latte",
         "description": "Taro bien frío, cremoso y refrescante.",
-        "price": "$134",
+        "price": "$$",
         "image": "/products/coffee.svg",
         "featured": true,
         "badge": "Favorito"
       },
       {
         "name": "Iced Matcha Latte",
-        "price": "$134"
+        "price": "$$"
       },
       {
         "name": "Iced Mazapán Latte",
-        "price": "$139"
+        "price": "$$"
       },
       {
         "name": "Chocolate Frío",
-        "price": "$112"
+        "price": "$$"
       },
       {
         "name": "Chocolate Blanco Frío",
-        "price": "$112"
+        "price": "$$"
       },
       {
         "name": "Malteada de Chocolate",
-        "price": "$129"
+        "price": "$$"
       },
       {
         "name": "Malteada de Vainilla",
         "description": "Malteada cremosa de vainilla, para consentirte.",
-        "price": "$129",
+        "price": "$$",
         "image": "/products/coffee.svg",
         "featured": true,
         "badge": "Favorito"
       },
       {
         "name": "Smoothie de Mango",
-        "price": "$99"
+        "price": "$$"
       },
       {
         "name": "Smoothie de Frutos Rojos",
-        "price": "$99"
+        "price": "$$"
       },
       {
         "name": "Tisana de Frutos Rojos",
-        "price": "$119"
+        "price": "$$"
       },
       {
         "name": "Agua Natural",
-        "price": "$31"
+        "price": "$$"
       },
       {
         "name": "Coca-Cola",
-        "price": "$39"
+        "price": "$$"
       },
       {
         "name": "Agua Mineral",
-        "price": "$39"
+        "price": "$$"
       }
     ]
   },
@@ -218,69 +218,69 @@
     "products": [
       {
         "name": "Frappé de Baileys",
-        "price": "$165"
+        "price": "$$"
       },
       {
         "name": "Frappé de Café (Clásico)",
         "description": "Frappé de café de verdad, batido con hielo y bien cremoso.",
-        "price": "$129",
+        "price": "$$",
         "image": "/products/coffee.svg"
       },
       {
         "name": "Frappé de Cajeta",
-        "price": "$129"
+        "price": "$$"
       },
       {
         "name": "Frappé de Caramelo",
-        "price": "$129"
+        "price": "$$"
       },
       {
         "name": "Frappé de Chocolate",
-        "price": "$119"
+        "price": "$$"
       },
       {
         "name": "Frappé de Chocolate Blanco",
-        "price": "$129"
+        "price": "$$"
       },
       {
         "name": "Frappé de Taro",
-        "price": "$134"
+        "price": "$$"
       },
       {
         "name": "Frappé de Cookie Taro",
-        "price": "$139"
+        "price": "$$"
       },
       {
         "name": "Frappé de Ferrero",
-        "price": "$145"
+        "price": "$$"
       },
       {
         "name": "Frappé de Fresas con Crema",
-        "price": "$145"
+        "price": "$$"
       },
       {
         "name": "Frappé de Matcha",
-        "price": "$135"
+        "price": "$$"
       },
       {
         "name": "Frappé de Mazapán",
-        "price": "$139"
+        "price": "$$"
       },
       {
         "name": "Frappé de Mocaccino",
-        "price": "$135"
+        "price": "$$"
       },
       {
         "name": "Frappé de Oreo",
-        "price": "$139"
+        "price": "$$"
       },
       {
         "name": "Frappé de Rompope",
-        "price": "$145"
+        "price": "$$"
       },
       {
         "name": "Frappé de Vainilla",
-        "price": "$119"
+        "price": "$$"
       }
     ]
   },
@@ -290,14 +290,14 @@
       {
         "name": "Croissant",
         "description": "Crujiente por fuera, suave por dentro.",
-        "price": "$99",
+        "price": "$$",
         "image": "/products/coffee.svg",
         "featured": true,
         "badge": "Favorito"
       },
       {
         "name": "Chapata",
-        "price": "$145"
+        "price": "$$"
       }
     ]
   }
