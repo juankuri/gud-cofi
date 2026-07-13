@@ -47,10 +47,45 @@ Los siguientes conflictos, detectados al comparar `Discovery` contra `menu json`
 - **Rating:** confirmado — 4.9★, 15 reseñas, ticket $100–200 (captura de Google Maps). El dato de `menu.json` (5.0★/2 reseñas) era desactualizado.
 - **Rango de edad del público objetivo:** confirmado — 21–35 años. Reemplaza tanto el 20–40 de Discovery como el 22–35 hipotético de buyer-persona.md.
 
+## Decisión de CTAs — WhatsApp descartado, Uber Eats confirmado
+
+Se confirmó (capturas de Google Maps + Instagram) que **no existe un canal de WhatsApp diferenciado** — solo aparece el teléfono. Antes de este hallazgo, `contact.whatsapp.number` usaba el teléfono como mejor suposición disponible; mantener eso como CTA activo tendría riesgo real de fallar silenciosamente si ese número no recibe WhatsApp.
+
+Decisión: **no usar `cta.type: 'whatsapp'`** en el manifest hasta que se confirme un canal de WhatsApp real. El CTA primario del manifest se mantiene como "Cómo llegar" → Google Maps (ya así desde la sesión anterior), que es el CTA principal que pide `docs/product-brief.md`.
+
+El campo `contact.whatsapp.number` sigue siendo obligatorio por el tipo `ContactInfo` (`src/types/business.ts`) y no se puede omitir sin cambiar el tipo — se deja con el teléfono como valor, pero **no está conectado a ningún botón activo hoy** (`cta.primary.type` es `'link'`, no `'whatsapp'`), así que no genera un CTA roto.
+
+Con la URL de Uber Eats confirmada (`https://www.ubereats.com/mx/store/gud-cofi/yTd7EVX5X_G8DBoyHe3kKA`), la acción "Pedir a domicilio" del brief debe apuntar ahí en vez de a WhatsApp.
+
+## Arquitectura pendiente: soporte para múltiples CTAs
+
+`docs/product-brief.md` pide 5 acciones (Cómo llegar, Pedir a domicilio, Llamar, Ver Instagram, Compartir menú), pero el esquema actual (`ProjectManifest.cta`) solo admite **un** CTA primario (`src/types/manifest.ts`: `cta: { primary: CTAConfig }`). `Contact.astro` hoy solo renderiza ese único botón (vía `WhatsAppCTA.astro`, que a pesar del nombre ya es genérico) más información estática de teléfono/dirección — no hay soporte para una lista de acciones.
+
+Esto es una decisión de diseño de interfaz, fuera del alcance de esta sesión de preparación. Queda como insumo confirmado para la siguiente sesión: los 5 CTAs y sus destinos ya están resueltos con datos reales —
+- Cómo llegar → `location.googleMapsUrl`
+- Pedir a domicilio → Uber Eats: `https://www.ubereats.com/mx/store/gud-cofi/yTd7EVX5X_G8DBoyHe3kKA`
+- Llamar → `tel:+529382555879`
+- Ver Instagram → `social.instagram`
+- Compartir menú → sin destino externo, requiere Web Share API o "copiar enlace" (decisión de implementación, no de datos)
+
+— y solo falta decidir si se extiende `CTAConfig`/`ProjectManifest` a una lista de CTAs (cambio de tipo, afecta al kit genérico) o si `Contact.astro` arma esa lista internamente a partir de los campos que ya existen en el manifest (`location`, `contact`, `social`) sin tocar el schema. La segunda opción es más DRY/SOLID (no infla el tipo genérico por un caso de uso) y se alinea con que el kit todavía es v1.
+
+## Tipografía de marca — decisión técnica (fuente aún sin elegir)
+
+El style guide generado a partir de redes sociales (fuente externa a este repo) sugiere Poppins/Montserrat para títulos y Roboto para cuerpo, pero **estas son candidatas inferidas visualmente, no un dato confirmado** — el propio documento las marca como "pendiente de validar". La familia tipográfica final sigue sin decidirse.
+
+**Decisión técnica ya tomada, independiente de qué fuente se elija:** si se adopta una tipografía custom, se autohospedará como archivos `.woff2` estáticos (en `project/assets/fonts/`, consistente con "assets se editan por cliente"), **no** vía Google Fonts CDN (agrega una petición de red externa en cada carga, rompe el enfoque de sitio estático autocontenido) ni vía paquete npm tipo `@fontsource/*` (agrega una dependencia real que la regla "no agregar dependencias salvo que sea necesario" no justifica, cuando autohospedar manualmente resuelve lo mismo sin paquete). Esto es compatible con el propio `CLAUDE.md`, que ya preveía esta opción ("Local font files can be added later").
+
+El `@font-face` y el override de `--font-heading`/`--font-body` se aplicarán en un bloque específico de este proyecto (no en los 3 presets genéricos de `src/themes/`, que deben seguir sirviendo a futuros clientes con system fonts por defecto) — evita ensuciar infraestructura reutilizable por una decisión de un solo cliente.
+
+## Sistema visual — alcance para v1
+
+El style guide propuso un sistema de 11 tokens de color, 3 niveles de sombra por componente, radios distintos por elemento y librería de iconos externa. Se decidió **no** adoptar eso tal cual: para v1 se usan los 4 tokens ya existentes en `ThemeTokens` (`colorPrimary`, `colorAccent`, `colorBackground`, `colorText`) sobre el preset más cercano (a definir: `bold` o `artisanal`), escalando a más tokens/knobs después solo si se vuelve necesario. Esto respeta el principio del kit "look-and-feel es elección de preset, no un campo de manifest" evitando agregar un sistema de diseño paralelo por un solo cliente.
+
 ## Pendientes que siguen abiertos
 
-- **WhatsApp:** el cliente indicó explícitamente que sigue pendiente de confirmar/definir.
 - **Email:** sin confirmar.
-- **Identidad visual:** logo incorporado (`project/assets/logo.svg`, referenciado en `manifest.ts` como `business.logo`). Paleta hexadecimal exacta para `theme.tokens` sigue pendiente de definir.
+- **Identidad visual:** logo incorporado (`project/assets/logo.svg`, referenciado en `manifest.ts` como `business.logo`). Paleta hexadecimal exacta y tipografía para `theme.tokens` siguen pendientes de definir.
 - **WiFi para clientes**, historia del negocio, fecha de fundación, promociones permanentes: sin confirmar.
-- **"Bocadillos, Aperitivos, Postres" y "Dirty Chai"** mencionados en Discovery pero sin producto/precio concreto: sin confirmar.
+- **Dirty Chai:** confirmado como producto real (reseña de Google Maps) pero sin precio público — no se agrega a `products.json` hasta tener precio.
+- **"Bocadillos, Aperitivos, Postres":** confirmado que **no existen** como categorías — ya no está pendiente, se descarta.

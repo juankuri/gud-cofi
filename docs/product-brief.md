@@ -14,11 +14,13 @@ El usuario ya está dentro del menú, por lo que **"Ver menú" no es un CTA** de
 
 ## Acciones principales
 
-- Cómo llegar
-- Pedir a domicilio
-- Llamar
-- Ver Instagram
-- Compartir menú
+Destinos confirmados 2026-07-12 (ver [decisions.md](./decisions.md) para el detalle de arquitectura pendiente — el manifest solo soporta un CTA hoy, extenderlo a 5 acciones es trabajo de la siguiente sesión):
+
+- **Cómo llegar** → Google Maps (`location.googleMapsUrl`)
+- **Pedir a domicilio** → Uber Eats: `https://www.ubereats.com/mx/store/gud-cofi/yTd7EVX5X_G8DBoyHe3kKA` (no WhatsApp — confirmado que no existe como canal separado)
+- **Llamar** → `tel:+529382555879`
+- **Ver Instagram** → `social.instagram`
+- **Compartir menú** → sin destino externo; requiere Web Share API o "copiar enlace" (decisión de implementación)
 
 ## Alcance inicial (MVP v1)
 

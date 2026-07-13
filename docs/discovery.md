@@ -59,8 +59,8 @@ El string de `menu.json` (`8:15 a.m. – 9:45 p.m.`) queda descartado como dato 
 | Campo | Valor |
 |---|---|
 | Teléfono | +52 938 255 5879 (confirmado) |
-| WhatsApp | Pendiente de validar — no se confirma si usa el mismo número que el teléfono |
-| Email | Pendiente de validar — no existe registro |
+| WhatsApp | **Confirmado que no existe como canal separado.** Solo aparece el teléfono en Google Maps e Instagram; no hay link de WhatsApp diferenciado en ninguna fuente pública. No se debe asumir que el teléfono recibe WhatsApp — ver decisión de CTA en [decisions.md](./decisions.md). |
+| Email | Confirmado que no existe — ninguna fuente pública lo tiene. |
 
 ## Redes y presencia digital
 
@@ -69,7 +69,7 @@ El string de `menu.json` (`8:15 a.m. – 9:45 p.m.`) queda descartado como dato 
 | Instagram | @gudcofi_cafeteria (314 seguidores, 117 publicaciones al momento del discovery) |
 | Facebook | https://www.facebook.com/goodcoffeecafeteria |
 | Google Maps | https://www.google.com/maps/place/GUD+COFI,+cafetería./@18.6580931,-91.7995882,17z |
-| Uber Eats | Confirmado como plataforma de entrega activa (capturas del cliente muestran el listado real de GUD COFI en Uber Eats) |
+| Uber Eats | Confirmado como plataforma de entrega activa: https://www.ubereats.com/mx/store/gud-cofi/yTd7EVX5X_G8DBoyHe3kKA |
 
 **Rating — confirmado por el cliente:** 4.9 ★ (15 reseñas), rango de precio $100–200, categoría "Cafetería" (captura de Google Maps). El dato de `menu.json` (5.0★/2 reseñas) queda descartado como desactualizado.
 
@@ -89,7 +89,7 @@ Tarjeta de crédito · Tarjeta de débito · NFC. (No se confirma efectivo ni pl
 
 Informal, relajado, agradable, a la moda. Ideal para: trabajar con laptop, citas, reuniones, grupos, cena ligera.
 
-**⚠️ Pendiente de validar:** si existe WiFi para clientes. No prometer "espacio de coworking" hasta confirmarlo (ver [buyer-persona.md](./buyer-persona.md)).
+**⚠️ Pendiente de validar:** si existe WiFi para clientes — no aparece en reseñas de Google Maps ni en ninguna otra fuente. No prometer "espacio de coworking" hasta confirmarlo (ver [buyer-persona.md](./buyer-persona.md)).
 
 ## Propuesta de valor
 
@@ -121,14 +121,16 @@ Bebidas calientes · Bebidas frías · Frappés · Alimentos. El menú detallado
 
 Productos destacados/favoritos confirmados vía capturas de Uber Eats: Cappuccino, Cappuccino Especial (Caramelo), Mocaccino, Taro Latte, Iced Taro Latte, Malteada de Vainilla, Croissant — marcados `featured: true` en `products.json`.
 
-**⚠️ Pendiente de validar:** Discovery menciona "Bocadillos, Aperitivos, Postres" y "Dirty Chai" como parte de la oferta, pero ninguno tiene precio ni aparece en el menú real — no existen como productos concretos todavía.
+**Confirmado que "Bocadillos, Aperitivos, Postres" no existen como categorías** — el menú de Uber Eats es completo con precios y no las incluye; los únicos alimentos son Croissant ($99) y Chapata ($145).
+
+**Dirty Chai — confirmado que es un producto real** (reseña de Google Maps: "Soy fan de sus dirty chai, tienen 3 variantes"), pero **sin precio público en ninguna fuente** y ausente del menú de Uber Eats — posiblemente oferta interna/no siempre disponible. Se deja fuera de `products.json` hasta tener precio confirmado.
 
 ## Información pendiente (actualizado 2026-07-12)
 
-- Email de contacto
-- Confirmar si WhatsApp usa el mismo número que el teléfono
 - Confirmar si existe WiFi para clientes
 - Promociones permanentes
 - Historia del negocio
 - Fecha de fundación
 - Paleta de color de marca exacta (hex) para `theme.tokens`
+- Precio del Dirty Chai (producto real, sin precio público)
+- Tipografía de marca (sin confirmar — ver [decisions.md](./decisions.md))

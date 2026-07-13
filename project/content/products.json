@@ -79,7 +79,6 @@
   },
   {
     "name": "Alimentos",
-    "note": "Discovery menciona también \"Bocadillos, Aperitivos, Postres\" pero no tienen precio ni producto confirmado — pendiente de validar.",
     "products": [
       { "name": "Croissant", "price": "$99", "featured": true, "badge": "Favorito" },
       { "name": "Chapata", "price": "$145" }
