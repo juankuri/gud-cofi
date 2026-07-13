@@ -4,6 +4,13 @@
 .menu-shell {
   --container-max: 480px;
   --container-padding: 0;
+  /* MenuHeader's sticky bar height — CategoryNav sticks below it, not on
+     top of it, since both are position: sticky at the shell's top edge. */
+  --menu-header-h: 3.5rem;
+}
+
+.menu-shell .category-nav {
+  top: var(--menu-header-h);
 }
 
 .menu-shell .container {

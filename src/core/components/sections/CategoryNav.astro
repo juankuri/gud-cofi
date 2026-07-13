@@ -40,6 +40,14 @@ if (categories.length === 0) return;
     );
 
     document.querySelectorAll('[id^="category-"]').forEach((el) => observer.observe(el));
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const targetId = chip.getAttribute('href')?.slice(1);
+        const target = targetId && document.getElementById(targetId);
+        if (target instanceof HTMLDetailsElement) target.open = true;
+      });
+    });
   }
 </script>
 

@@ -13,9 +13,23 @@ const heading = getSectionHeading('product-menu');
     <div class="section-header">
       <h2 id="menu-heading">{heading}</h2>
     </div>
+    <div class="menu-search">
+      <input
+        type="search"
+        id="menu-search-input"
+        class="menu-search__input"
+        placeholder="Buscar en el menú…"
+        aria-label="Buscar productos"
+      />
+      <p class="menu-search__empty" id="menu-search-empty" hidden>
+        Sin resultados. Intenta con otro nombre.
+      </p>
+    </div>
     {categories.map((category, i) => (
-      <div class="menu-category" id={`category-${i}`}>
-        <h3 class="menu-category__name">{category.name}</h3>
+      <details class="menu-category" id={`category-${i}`} open>
+        <summary class="menu-category__summary">
+          <h3 class="menu-category__name">{category.name}</h3>
+        </summary>
         {category.description && (
           <p class="menu-category__desc">{category.description}</p>
         )}
@@ -24,7 +38,7 @@ const heading = getSectionHeading('product-menu');
         )}
         <ul class="menu-category__list" role="list">
           {category.products.map((product) => (
-            <li class="menu-item">
+            <li class="menu-item" data-search-text={product.name.toLowerCase()}>
               <div class="menu-item__info">
                 <span class="menu-item__name">
                   {product.name}
@@ -40,28 +54,105 @@ const heading = getSectionHeading('product-menu');
             </li>
           ))}
         </ul>
-      </div>
+      </details>
     ))}
   </div>
 </section>
 
+<script>
+  const input = document.getElementById('menu-search-input') as HTMLInputElement | null;
+  const emptyState = document.getElementById('menu-search-empty');
+  const categoryEls = Array.from(document.querySelectorAll<HTMLDetailsElement>('.menu-category'));
+
+  input?.addEventListener('input', () => {
+    const term = input.value.trim().toLowerCase();
+    let anyVisible = false;
+
+    categoryEls.forEach((category) => {
+      const items = Array.from(category.querySelectorAll<HTMLLIElement>('.menu-item'));
+      let categoryHasMatch = false;
+
+      items.forEach((item) => {
+        const matches = !term || (item.dataset.searchText ?? '').includes(term);
+        item.hidden = !matches;
+        if (matches) categoryHasMatch = true;
+      });
+
+      category.hidden = term.length > 0 && !categoryHasMatch;
+      if (term && categoryHasMatch) category.open = true;
+      if (categoryHasMatch) anyVisible = true;
+    });
+
+    if (emptyState) emptyState.hidden = !term || anyVisible;
+  });
+</script>
+
 <style>
-  .menu-category {
-    margin-bottom: var(--space-2xl);
+  .menu-search {
+    margin-bottom: var(--space-xl);
   }
 
-  .menu-category:last-child {
+  .menu-search__input {
+    width: 100%;
+    padding: var(--space-sm) var(--space-md);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-card-bg);
+    color: var(--color-text);
+    font-size: var(--text-base);
+  }
+
+  .menu-search__input:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 1px;
+  }
+
+  .menu-search__empty {
+    margin-top: var(--space-md);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .menu-category {
+    margin-bottom: var(--space-lg);
+    border-bottom: var(--border-width) solid var(--color-border);
+    padding-bottom: var(--space-lg);
+  }
+
+  .menu-category:last-of-type {
     margin-bottom: 0;
+    border-bottom: none;
+  }
+
+  .menu-category__summary {
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .menu-category__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .menu-category__summary::after {
+    content: '▾';
+    float: right;
+    color: var(--color-text-muted);
+    transition: transform var(--transition-fast);
+  }
+
+  .menu-category[open] .menu-category__summary::after {
+    transform: rotate(180deg);
   }
 
   .menu-category__name {
+    display: inline;
     font-size: var(--text-2xl);
-    margin-bottom: var(--space-sm);
     color: var(--color-primary);
   }
 
   .menu-category__desc {
     color: var(--color-text-muted);
+    margin-top: var(--space-sm);
     margin-bottom: var(--space-lg);
   }
 
@@ -69,6 +160,7 @@ const heading = getSectionHeading('product-menu');
     font-size: var(--text-sm);
     font-style: italic;
     color: var(--color-text-muted);
+    margin-top: var(--space-sm);
     margin-bottom: var(--space-md);
   }
 
@@ -76,6 +168,7 @@ const heading = getSectionHeading('product-menu');
     display: flex;
     flex-direction: column;
     gap: var(--space-sm);
+    margin-top: var(--space-md);
   }
 
   .menu-item {
