@@ -108,7 +108,7 @@ export const manifest: ProjectManifest = {
     // Acciones del brief (docs/product-brief.md) — sin WhatsApp (no existe
     // como canal, docs/decisions.md) ni Llamar (removido a pedido).
     actions: [
-      { label: 'Pedir a domicilio', type: 'link', url: UBER_EATS_URL, icon: 'delivery' },
+      { label: 'Pedir a domicilio', type: 'link', url: UBER_EATS_URL, icon: 'ubereats' },
       { label: 'Ver Instagram', type: 'link', url: INSTAGRAM_URL, icon: 'instagram' },
       { label: 'Compartir menú', type: 'share', icon: 'share' },
     ],

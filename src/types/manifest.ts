@@ -10,7 +10,16 @@ export interface CTAConfig {
   type: 'whatsapp' | 'link' | 'share';
   url?: string;
   /** Icon key rendered by QuickActions.astro; falls back to `type` if omitted. */
-  icon?: 'whatsapp' | 'phone' | 'map' | 'instagram' | 'delivery' | 'share' | 'link' | 'menu';
+  icon?:
+    | 'whatsapp'
+    | 'phone'
+    | 'map'
+    | 'instagram'
+    | 'delivery'
+    | 'ubereats'
+    | 'share'
+    | 'link'
+    | 'menu';
 }
 
 export interface ProjectManifest {
