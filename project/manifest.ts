@@ -53,6 +53,8 @@ export const manifest: ProjectManifest = {
       colorAccent: '#c99a5b',
       colorBackground: '#15120f',
       colorText: '#f5efe6',
+      // Autohospedada: project/assets/fonts/heading-{600,700}.woff2
+      fontHeading: "'Poppins', sans-serif",
     },
   },
 

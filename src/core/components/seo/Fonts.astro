@@ -1,0 +1,33 @@
+---
+// Self-hosted heading font, opt-in per client via theme.tokens.fontHeading.
+// Convention: drop matching files at project/assets/fonts/heading-{600,700}.woff2
+// (served from /fonts/... since project/assets/ is Astro's publicDir).
+// Renders nothing — and triggers no network request — for clients that
+// don't set fontHeading, keeping the mechanism generic across the kit.
+interface Props {
+  fontHeading?: string;
+}
+
+const { fontHeading } = Astro.props;
+---
+
+{
+  fontHeading && (
+    <style is:global set:html={`
+      @font-face {
+        font-family: ${JSON.stringify(fontHeading.split(',')[0].trim().replace(/['"]/g, ''))};
+        font-style: normal;
+        font-weight: 600;
+        font-display: swap;
+        src: url('/fonts/heading-600.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: ${JSON.stringify(fontHeading.split(',')[0].trim().replace(/['"]/g, ''))};
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url('/fonts/heading-700.woff2') format('woff2');
+      }
+    `} />
+  )
+}
