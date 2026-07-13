@@ -3,120 +3,21 @@
     "name": "Bebidas Calientes",
     "products": [
       {
-        "name": "Espresso",
-        "price": "$$"
+        "name": "Café clásico",
+        "description": "Café de grano recién preparado.",
+        "price": "Precio de ejemplo"
       },
       {
-        "name": "Americano",
-        "price": "$$"
-      },
-      {
-        "name": "Cappuccino",
-        "description": "Espresso con leche cremosa y espuma. Un clásico que nunca falla.",
-        "price": "$$",
+        "name": "Latte de la casa",
+        "description": "Espresso con leche cremosa y espuma.",
+        "price": "Precio de ejemplo",
         "image": "/products/coffee.svg",
         "featured": true,
-        "badge": "Favorito"
+        "badge": "Ejemplo"
       },
       {
-        "name": "Latte",
-        "price": "$$"
-      },
-      {
-        "name": "Cappuccino Especial (Crema Irlandesa)",
-        "price": "$$"
-      },
-      {
-        "name": "Cappuccino Especial (Vainilla)",
-        "price": "$$"
-      },
-      {
-        "name": "Cappuccino Especial (Caramelo)",
-        "description": "Cappuccino con un toque dulce de caramelo.",
-        "price": "$$",
-        "image": "/products/coffee.svg",
-        "featured": true,
-        "badge": "Favorito"
-      },
-      {
-        "name": "Cappuccino Especial (Avellana)",
-        "price": "$$"
-      },
-      {
-        "name": "Latte Especial (Crema Irlandesa)",
-        "price": "$$"
-      },
-      {
-        "name": "Latte Especial (Vainilla)",
-        "price": "$$"
-      },
-      {
-        "name": "Latte Especial (Caramelo)",
-        "price": "$$"
-      },
-      {
-        "name": "Latte Especial (Avellana)",
-        "price": "$$"
-      },
-      {
-        "name": "Mocaccino",
-        "description": "Café y chocolate en equilibrio, para los golosos.",
-        "price": "$$",
-        "image": "/products/coffee.svg",
-        "featured": true,
-        "badge": "Favorito"
-      },
-      {
-        "name": "Taro Latte",
-        "description": "Latte de taro, dulce y con ese color que enamora.",
-        "price": "$$",
-        "image": "/products/coffee.svg",
-        "featured": true,
-        "badge": "Favorito"
-      },
-      {
-        "name": "Matcha Latte",
-        "price": "$$"
-      },
-      {
-        "name": "Mazapán Latte",
-        "price": "$$"
-      },
-      {
-        "name": "Chocolate",
-        "price": "$$"
-      },
-      {
-        "name": "Chocolate Blanco",
-        "price": "$$"
-      },
-      {
-        "name": "Tisana de Frutos Rojos",
-        "price": "$$"
-      },
-      {
-        "name": "Té de Manzanilla",
-        "price": "$$"
-      },
-      {
-        "name": "Té de Canela a la Manzana",
-        "price": "$$"
-      },
-      {
-        "name": "Té de Cinnamon Apple Chai",
-        "price": "$$"
-      },
-      {
-        "name": "Té de Exotic Tropical Frutos",
-        "price": "$$"
-      },
-      {
-        "name": "Té de Mango Green Tea Chai",
-        "price": "$$"
-      },
-      {
-        "name": "Té Matcha Green Tea Mint",
-        "price": "$$"
+        "name": "Chocolate caliente",
+        "price": "Precio de ejemplo"
       }
     ]
   },
@@ -124,163 +25,20 @@
     "name": "Bebidas Frías",
     "products": [
       {
-        "name": "Americano",
-        "price": "$$"
+        "name": "Bebida fría de café",
+        "price": "Precio de ejemplo"
       },
       {
-        "name": "Iced Latte",
-        "price": "$$"
-      },
-      {
-        "name": "Iced Latte (Crema Irlandesa)",
-        "price": "$$"
-      },
-      {
-        "name": "Iced Latte (Vainilla)",
-        "price": "$$"
-      },
-      {
-        "name": "Iced Latte (Caramelo)",
-        "price": "$$"
-      },
-      {
-        "name": "Iced Latte (Avellana)",
-        "price": "$$"
-      },
-      {
-        "name": "Iced Mocaccino",
-        "price": "$$"
-      },
-      {
-        "name": "Iced Taro Latte",
-        "description": "Taro bien frío, cremoso y refrescante.",
-        "price": "$$",
+        "name": "Frappé de chocolate",
+        "description": "Batido con hielo, bien cremoso.",
+        "price": "Precio de ejemplo",
         "image": "/products/coffee.svg",
         "featured": true,
-        "badge": "Favorito"
+        "badge": "Ejemplo"
       },
       {
-        "name": "Iced Matcha Latte",
-        "price": "$$"
-      },
-      {
-        "name": "Iced Mazapán Latte",
-        "price": "$$"
-      },
-      {
-        "name": "Chocolate Frío",
-        "price": "$$"
-      },
-      {
-        "name": "Chocolate Blanco Frío",
-        "price": "$$"
-      },
-      {
-        "name": "Malteada de Chocolate",
-        "price": "$$"
-      },
-      {
-        "name": "Malteada de Vainilla",
-        "description": "Malteada cremosa de vainilla, para consentirte.",
-        "price": "$$",
-        "image": "/products/coffee.svg",
-        "featured": true,
-        "badge": "Favorito"
-      },
-      {
-        "name": "Smoothie de Mango",
-        "price": "$$"
-      },
-      {
-        "name": "Smoothie de Frutos Rojos",
-        "price": "$$"
-      },
-      {
-        "name": "Tisana de Frutos Rojos",
-        "price": "$$"
-      },
-      {
-        "name": "Agua Natural",
-        "price": "$$"
-      },
-      {
-        "name": "Coca-Cola",
-        "price": "$$"
-      },
-      {
-        "name": "Agua Mineral",
-        "price": "$$"
-      }
-    ]
-  },
-  {
-    "name": "Frappés",
-    "products": [
-      {
-        "name": "Frappé de Baileys",
-        "price": "$$"
-      },
-      {
-        "name": "Frappé de Café (Clásico)",
-        "description": "Frappé de café de verdad, batido con hielo y bien cremoso.",
-        "price": "$$",
-        "image": "/products/coffee.svg"
-      },
-      {
-        "name": "Frappé de Cajeta",
-        "price": "$$"
-      },
-      {
-        "name": "Frappé de Caramelo",
-        "price": "$$"
-      },
-      {
-        "name": "Frappé de Chocolate",
-        "price": "$$"
-      },
-      {
-        "name": "Frappé de Chocolate Blanco",
-        "price": "$$"
-      },
-      {
-        "name": "Frappé de Taro",
-        "price": "$$"
-      },
-      {
-        "name": "Frappé de Cookie Taro",
-        "price": "$$"
-      },
-      {
-        "name": "Frappé de Ferrero",
-        "price": "$$"
-      },
-      {
-        "name": "Frappé de Fresas con Crema",
-        "price": "$$"
-      },
-      {
-        "name": "Frappé de Matcha",
-        "price": "$$"
-      },
-      {
-        "name": "Frappé de Mazapán",
-        "price": "$$"
-      },
-      {
-        "name": "Frappé de Mocaccino",
-        "price": "$$"
-      },
-      {
-        "name": "Frappé de Oreo",
-        "price": "$$"
-      },
-      {
-        "name": "Frappé de Rompope",
-        "price": "$$"
-      },
-      {
-        "name": "Frappé de Vainilla",
-        "price": "$$"
+        "name": "Bebida frutal",
+        "price": "Precio de ejemplo"
       }
     ]
   },
@@ -290,14 +48,14 @@
       {
         "name": "Croissant",
         "description": "Crujiente por fuera, suave por dentro.",
-        "price": "$$",
+        "price": "Precio de ejemplo",
         "image": "/products/coffee.svg",
         "featured": true,
-        "badge": "Favorito"
+        "badge": "Ejemplo"
       },
       {
-        "name": "Chapata",
-        "price": "$$"
+        "name": "Postre de la casa",
+        "price": "Precio de ejemplo"
       }
     ]
   }

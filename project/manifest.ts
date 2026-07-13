@@ -1,98 +1,75 @@
 import type { ProjectManifest } from '../src/types/manifest';
 
-// Datos confirmados en docs/discovery.md. Campos sin dato confirmado se
-// dejan pendientes ahí (docs/discovery.md) en vez de inventarse aquí.
-
-// Constantes compartidas por más de un campo del manifest, para no repetir
-// el mismo valor en dos lugares (ej. Google Maps aparece en `location` y en
-// `cta.primary`; Uber Eats en `social` y en `cta.actions`).
-const GOOGLE_MAPS_URL = 'https://maps.app.goo.gl/q5ti73Cbxj39VGfs9';
-const UBER_EATS_URL = 'https://www.ubereats.com/mx/store/gud-cofi/yTd7EVX5X_G8DBoyHe3kKA';
-const INSTAGRAM_URL = 'https://instagram.com/gudcofi_cafeteria';
+// Versión demostrativa neutra (rama proposal/prototype) — ver docs/prototype.md.
+// Destinos genéricos, no del negocio real: sirven para mostrar que los CTA
+// funcionan sin apuntar a datos reales de ningún negocio.
+const GOOGLE_MAPS_URL = 'https://www.google.com/maps/search/cafeter%C3%ADa';
+const UBER_EATS_URL = 'https://www.ubereats.com';
+const INSTAGRAM_URL = 'https://www.instagram.com';
 
 export const manifest: ProjectManifest = {
   project: {
-    id: 'gud-cofi',
+    id: 'cafeteria-demo',
     tier: 'menu',
   },
 
   business: {
-    name: 'GUD COFI',
-    // Copy aprobado por el cliente (2026-07-13).
-    tagline: 'Tu cafetería en Ciudad del Carmen',
+    name: 'CAFETERÍA',
+    tagline: 'Menú digital demostrativo',
     description:
-      'Café, bebidas y postres en un ambiente tranquilo para disfrutar o trabajar.',
-    logo: '/logo.svg',
-    logoMark: '/logo-mark.svg',
-    // Marca de agua de prototipo — quitar en producción.
+      'Así se ve un menú digital hecho a medida: café, bebidas y postres, listo para adaptarse a cualquier cafetería.',
+    logo: '/logo-demo.svg',
+    logoMark: '/logo-demo.svg',
     disclaimer: 'Propuesta demostrativa no oficial',
   },
 
   contact: {
-    // Pendiente de validar: no se confirma si WhatsApp usa el mismo número
-    // que el teléfono (docs/discovery.md). Se usa el teléfono confirmado
-    // como mejor dato disponible hasta que se valide.
     whatsapp: {
-      number: '529382555879',
+      number: '520000000000',
       message: 'Hola, me gustaría hacer un pedido.',
     },
-    phone: '+52 938 255 5879',
+    phone: '+52 000 000 0000',
   },
 
   location: {
-    // Dirección confirmada por el cliente (docs/discovery.md).
-    address:
-      'Frente a Unidad Deportiva, Avenida Nardos esquina Margarita, Puente de la Unidad, 24154, Ciudad del Carmen, Campeche, México',
+    address: 'Ubicación del negocio',
     googleMapsUrl: GOOGLE_MAPS_URL,
   },
 
   social: {
     instagram: INSTAGRAM_URL,
-    // Facebook removido a pedido del cliente (2026-07-13): el enlace no
-    // funciona / no lo usan.
-    // Confirmado 2026-07-12 (docs/discovery.md) — ubereats también lo usa
-    // cta.actions para el CTA "Pedir a domicilio".
     ubereats: UBER_EATS_URL,
   },
 
   theme: {
     preset: 'dark',
-    // Valores aproximados a partir del logo/mascota compartidos por el
-    // cliente (project/assets/logo.svg es un trazo monocromático — no trae
-    // los hex reales). Pendiente de validar contra la paleta oficial.
     tokens: {
       colorPrimary: '#d9c89a',
       colorAccent: '#c99a5b',
       colorBackground: '#15120f',
       colorText: '#f5efe6',
-      // Autohospedada: project/assets/fonts/heading-{600,700}.woff2
       fontHeading: "'Poppins', sans-serif",
     },
   },
 
   seo: {
-    title: 'GUD COFI — Menú Digital',
+    title: 'Menú digital para cafetería — demostración',
     description:
-      'Menú digital de GUD COFI, cafetería en Ciudad del Carmen, Campeche. Bebidas calientes, frías, frappés y alimentos.',
+      'Demostración de menú digital para cafeterías: bebidas calientes, frías y alimentos. Contenido e información ilustrativos.',
     locale: 'es-MX',
   },
 
   sections: [
     { id: 'hero' },
     { id: 'trust' },
-    { id: 'featured-products', heading: 'Los Favoritos' },
-    // category-nav es la barra sticky (búsqueda + chips); va pegada al menú.
+    { id: 'featured-products', heading: 'Ejemplos destacados' },
     { id: 'category-nav' },
     { id: 'product-menu', heading: 'Nuestro Menú' },
-    // 'gallery' se retira hasta tener fotos reales de ambiente — mostrar los
-    // placeholders grises en un menú de cara al cliente resta más de lo que
-    // aporta. Re-agregar cuando el cliente entregue fotos del local.
     { id: 'schedule', heading: 'Horario' },
     { id: 'contact', subtitle: 'Visítanos o pide a domicilio' },
   ],
 
   cta: {
-    // Lidera con el menú (es lo que vende el producto), no con la ubicación.
     primary: {
       label: 'Ver menú',
       type: 'link',
@@ -105,8 +82,6 @@ export const manifest: ProjectManifest = {
       url: GOOGLE_MAPS_URL,
       icon: 'map',
     },
-    // Acciones del brief (docs/product-brief.md) — sin WhatsApp (no existe
-    // como canal, docs/decisions.md) ni Llamar (removido a pedido).
     actions: [
       { label: 'Pedir a domicilio', type: 'link', url: UBER_EATS_URL, icon: 'ubereats' },
       { label: 'Ver Instagram', type: 'link', url: INSTAGRAM_URL, icon: 'instagram' },
