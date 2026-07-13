@@ -46,8 +46,9 @@ export const manifest: ProjectManifest = {
 
   social: {
     instagram: INSTAGRAM_URL,
-    facebook: 'https://www.facebook.com/goodcoffeecafeteria',
-    // Confirmado 2026-07-12 (docs/discovery.md) — también referenciado por
+    // Facebook removido a pedido del cliente (2026-07-13): el enlace no
+    // funciona / no lo usan.
+    // Confirmado 2026-07-12 (docs/discovery.md) — ubereats también lo usa
     // cta.actions para el CTA "Pedir a domicilio".
     ubereats: UBER_EATS_URL,
   },

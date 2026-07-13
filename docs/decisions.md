@@ -176,7 +176,8 @@ Ronda de cambios pedidos por el cliente sobre la versión de menú:
 - **Google Maps**: se reemplazó la URL larga por el enlace corto oficial (`maps.app.goo.gl/q5ti73Cbxj39VGfs9`), que sí resuelve a la ficha del negocio.
 - **Placeholders de producto**: las 4 ilustraciones hechas a mano se descartaron (al cliente no le gustaron). Se reemplazaron por un placeholder simple con el ícono de café de Lucide (librería open-source) sobre un tile de marca — `project/assets/products/coffee.svg`. Todos los productos con imagen lo usan en esta versión.
 - **Iconos**: el set de `QuickActions` pasó a iconos de trazo (Lucide/Tabler) para consistencia. "Pedir a domicilio" usa la motito de Tabler; se modernizó también compartir/mapa/instagram. Se eliminó el CTA "Llamar" del menú (el teléfono sigue como texto en Contacto).
-- **Footer**: los links de texto se cambiaron por los logos de las apps (Instagram, Facebook, Uber Eats — glifos de simple-icons).
+- **Footer**: los links de texto se cambiaron por los logos de las apps (Instagram, Uber Eats — glifos de simple-icons).
+- **Facebook removido** por completo a pedido del cliente (el enlace no funciona / no lo usan): se quitó de `manifest.social`, con lo que desaparece del footer y del `sameAs` de SchemaOrg.
 - **Copy del hero**: tagline y descripción aprobados por el cliente ("Tu cafetería en Ciudad del Carmen" / "Te ofrecemos un lugar tranquilo y cálido…").
 - **Trust**: se quitó el stat "Ticket promedio $100–200"; queda solo la calificación.
 - **Dirección duplicada**: `ScheduleCard` ya no muestra la dirección (aparecía también en Contacto); la dirección vive solo en la sección Contacto. `ScheduleCard` quedó como card de solo horario.
