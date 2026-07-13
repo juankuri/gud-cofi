@@ -1,5 +1,6 @@
 ---
 import type { ProjectManifest } from '../../types/manifest';
+import { getThemeStyle } from '../utils/manifest';
 import Head from '../components/seo/Head.astro';
 import SchemaOrg from '../components/seo/SchemaOrg.astro';
 
@@ -10,15 +11,7 @@ interface Props {
 const { manifest } = Astro.props;
 const { theme } = manifest;
 
-const tokenOverrides = theme.tokens
-  ? Object.entries(theme.tokens)
-      .filter(([, v]) => v !== undefined)
-      .map(([key, value]) => {
-        const cssVar = key.replace(/([A-Z])/g, '-$1').toLowerCase();
-        return `--${cssVar}: ${value}`;
-      })
-      .join('; ')
-  : '';
+const tokenOverrides = getThemeStyle(theme.tokens);
 ---
 
 <!doctype html>

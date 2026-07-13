@@ -44,7 +44,16 @@ export const manifest: ProjectManifest = {
   },
 
   theme: {
-    preset: 'artisanal',
+    preset: 'dark',
+    // Valores aproximados a partir del logo/mascota compartidos por el
+    // cliente (project/assets/logo.svg es un trazo monocromático — no trae
+    // los hex reales). Pendiente de validar contra la paleta oficial.
+    tokens: {
+      colorPrimary: '#d9c89a',
+      colorAccent: '#c99a5b',
+      colorBackground: '#15120f',
+      colorText: '#f5efe6',
+    },
   },
 
   seo: {
