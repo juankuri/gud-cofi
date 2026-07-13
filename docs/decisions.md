@@ -89,3 +89,44 @@ El style guide propuso un sistema de 11 tokens de color, 3 niveles de sombra por
 - **WiFi para clientes**, historia del negocio, fecha de fundación, promociones permanentes: sin confirmar.
 - **Dirty Chai:** confirmado como producto real (reseña de Google Maps) pero sin precio público — no se agrega a `products.json` hasta tener precio.
 - **"Bocadillos, Aperitivos, Postres":** confirmado que **no existen** como categorías — ya no está pendiente, se descarta.
+
+## Sesión de diseño/construcción del MVP (2026-07-12)
+
+Con la preparación cerrada, esta sesión pasó de documentar a construir la interfaz real del tier `menu`. Decisiones tomadas:
+
+### Preset `dark` — nuevo y reutilizable
+
+Ningún preset existente (`professional`/`artisanal`/`bold`) tenía fondo oscuro. Se creó `src/themes/dark.css` como 4to preset genérico (agregado a `ThemePreset` en `src/types/theme.ts`), partiendo de la estructura de `bold.css` (sans-first) pero con radios moderados (10-14px) y sombra cálida en vez del brutalismo de `bold` o el serif/claro de `artisanal`. Queda disponible para futuros clientes, no es un hack local de GUD COFI. Los 4 colores (`colorPrimary/colorAccent/colorBackground/colorText`) son **valores aproximados** extraídos del screenshot compartido — `project/assets/logo.svg` resultó ser un trazo monocromático (solo `fill="#000000"`) sin información de color real, así que los hex exactos siguen pendientes de validación oficial.
+
+Al conectar los tokens de color se encontró y corrigió un bug preexistente del kit: `colorBackground` se mapeaba a la variable CSS `--color-background`, que no existe (el CSS real usa `--color-bg`) — el override nunca aplicaba para ningún cliente. Se corrigió centralizando la lógica (antes duplicada en `BaseLayout.astro` y `MenuLayout.astro`) en `getThemeStyle()` (`src/core/utils/manifest.ts`) con una tabla explícita de excepciones de nombre.
+
+### Tipografía autohospedada (Poppins, encabezados)
+
+Se eligió Poppins (600/700) solo para encabezados; el cuerpo se queda en system sans para limitar la cantidad de pesos autohospedados. Mecanismo genérico agregado al kit: `ThemeTokens.fontHeading` (opcional) + `Fonts.astro`, que declara `@font-face` únicamente si el cliente define `fontHeading`, apuntando a una ruta fija por convención (`project/assets/fonts/heading-{600,700}.woff2`). Se descartó Google Fonts CDN (rompe el sitio estático autocontenido, agrega una petición externa) y paquetes `@fontsource/*` (dependencia npm innecesaria cuando autohospedar a mano resuelve lo mismo). Archivos reales descargados directamente del CDN de Google (subset `latin`, cubre acentos en español) y comprometidos en `project/assets/fonts/`.
+
+### Extensión mínima del schema para multi-CTA
+
+El brief pide 5 acciones pero el manifest solo soportaba un CTA (`cta.primary`). Se extendió de forma mínima y retrocompatible: `CTAConfig.type` gana `'share'`, `CTAConfig` gana `icon?`, `ProjectManifest.cta` gana `actions?: CTAConfig[]` (todos los demos siguen tipando sin cambios, todo es opcional). `SocialPlatform` gana plataformas de delivery genéricas (`ubereats`, `rappi`, `didi`) — útil para cualquier cliente de comida, no exclusivo de GUD COFI.
+
+Se reemplazó `WhatsAppCTA.astro` (bug: siempre mostraba el ícono de WhatsApp aunque el CTA fuera de otro tipo) por `QuickActions.astro`, un renderer genérico que resuelve ícono y `href` según `type`/`icon`, incluyendo `'share'` vía Web Share API con fallback a copiar el enlace. Se usa en `Hero` (solo el CTA primario) y `Contact` (lista completa).
+
+Se creó `MenuHeader.astro`: barra superior compacta (logo + nombre + badge de horario) con un menú hamburguesa de cero JS (checkbox + label) que despliega un panel con las 5 acciones. Se agregó como chrome estructural de `MenuLayout` (como `Footer`), no como entrada de `manifest.sections`.
+
+`project/manifest.ts` ya tiene las 5 acciones resueltas con datos reales (Maps, Uber Eats, `tel:`, Instagram, compartir), usando constantes compartidas (`GOOGLE_MAPS_URL`, `UBER_EATS_URL`, etc.) para no repetir el mismo valor en `location`/`social`/`cta`.
+
+### Menú plegable + buscador
+
+`ProductMenu.astro` pasó de `<div>` siempre expandido a `<details>`/`<summary>` nativo por categoría (cero JS para abrir/cerrar, accesible por defecto), todas abiertas por defecto para no cambiar la vista inicial. Se agregó un buscador (`<input type="search">`) con JS vanilla que filtra productos por nombre en cada tecleo, fuerza abiertas las categorías con coincidencias, oculta las que no tienen ninguna, y muestra un mensaje de "sin resultados". `CategoryNav.astro` fuerza abierta la categoría destino al hacer clic, por si el usuario la había colapsado antes de saltar por ancla.
+
+CategoryNav y MenuHeader son ambos `position: sticky; top: 0` en el tier menú — se ajustó `menu.css` para que CategoryNav se pegue debajo de la barra de MenuHeader (`--menu-header-h`) en vez de superponerse.
+
+### Estado abierto/cerrado (`isOpenNow`)
+
+Nuevo `src/core/utils/schedule.ts`: parser genérico de los patrones de texto libre que ya existían en varios `schedule.json` del kit (rangos de día en español, horas en 12h/24h), evaluado contra la hora real en `America/Merida` (Ciudad del Carmen) vía `Intl.DateTimeFormat`, no contra el reloj del navegador/servidor. Devuelve `null` (nunca una suposición) si no puede interpretar el horario — en ese caso `MenuHeader` simplemente no muestra el badge. Verificado contra la hora real al momento de implementar (domingo, dentro de la ventana confirmada 4pm-10pm) — el badge mostró "Abierto ahora" correctamente.
+
+### Pendientes que quedan para después de esta sesión
+
+- Validar los hex exactos de marca contra el archivo de logo/colores oficial del cliente (los tokens actuales son aproximados del screenshot).
+- Confirmar si el sufijo "GD" del listado de Uber Eats debe reflejarse en el menú del sitio (ver sección anterior de esta misma decisión).
+- Revisar accesibilidad y contraste del preset `dark` con herramientas dedicadas (se ajustó manualmente el contraste de `.btn--primary`/`.menu-item__badge`, pero no se corrió una auditoría automatizada).
+- Probar el flujo completo en un dispositivo móvil real (esta sesión verificó en `pnpm dev` + inspección de HTML generado, no en un navegador real).

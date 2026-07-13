@@ -44,7 +44,6 @@ docker compose up  # http://localhost:4321
 
 ```
 docs/                     # Sources of truth: discovery, buyer persona, product brief, decisions
-src/content/menu.json     # Normalized menu data (source; see handoff.md for render status)
 project/                  # Per-client — edit this for each site
   manifest.ts             # Source of truth: business info, theme, sections, SEO
   content/                # Content files (JSON + Markdown)
@@ -61,17 +60,19 @@ project/                  # Per-client — edit this for each site
 
 src/
   core/                   # Reusable — do not edit per client
-    layouts/              # BaseLayout.astro
+    layouts/              # BaseLayout.astro, MenuLayout.astro
     components/
-      sections/           # Hero, Services, FAQ, etc.
-      ui/                 # WhatsAppCTA, etc.
-      seo/                # Head, SchemaOrg
-    utils/                # manifest.ts, content.ts
+      sections/           # Hero, Services, FAQ, ProductMenu, etc.
+      ui/                 # QuickActions, etc.
+      seo/                # Head, SchemaOrg, Fonts (opt-in self-hosted headings)
+      MenuHeader.astro    # Menu-tier sticky bar + quick-actions panel
+    utils/                # manifest.ts, content.ts, schedule.ts
   themes/                 # CSS theme files
     base.css              # Reset, custom properties, utilities
     professional.css      # Professional Clean
     artisanal.css         # Warm Artisanal
     bold.css              # Bold Modern
+    dark.css              # Dark Warm
   types/                  # TypeScript contracts
   pages/
     index.astro           # Dynamic section renderer
@@ -99,10 +100,10 @@ The steps below describe how the underlying kit works in general. GUD COFI's
    - Contact info and WhatsApp number
    - Location and Google Maps URL
    - Social links
-   - Theme preset (`professional`, `artisanal`, or `bold`) and color tokens
+   - Theme preset (`professional`, `artisanal`, `bold`, or `dark`) and color tokens
    - SEO title, description, canonical URL
    - Sections array (add, remove, reorder)
-   - CTA label and type
+   - `cta.primary` (required) and optional `cta.actions[]` for additional quick actions (e.g. delivery, call, share) — rendered by `QuickActions.astro`, surfaced in `MenuHeader`'s panel on the menu tier
 
 3. Edit content files in `project/content/`:
    - `services.json` — service offerings
@@ -143,15 +144,16 @@ The steps below describe how the underlying kit works in general. GUD COFI's
 
 ## Themes
 
-Three visual directions, selected in `manifest.theme.preset`:
+Four visual directions, selected in `manifest.theme.preset`:
 
 | Theme | Feel | Fonts | Shapes |
 |-------|------|-------|--------|
 | `professional` | Clean, trustworthy | System sans-serif | Sharp corners |
 | `artisanal` | Warm, inviting | System serif (Georgia) | Rounded corners |
 | `bold` | High contrast, modern | Monospace headings | No border radius |
+| `dark` | Near-black + warm accent, playful-but-modern | System sans-serif (opt-in custom heading font, see below) | Moderate radii, soft warm shadow |
 
-Override colors per client with `manifest.theme.tokens`:
+Override colors per client with `manifest.theme.tokens` (4 slots: `colorPrimary`, `colorAccent`, `colorBackground`, `colorText`):
 
 ```ts
 theme: {
@@ -162,6 +164,15 @@ theme: {
   },
 },
 ```
+
+### Self-hosted brand typography (opt-in)
+
+Every preset defaults to system font stacks — no dependencies, no external requests. A client can opt into a custom heading font without touching `src/themes/`:
+
+1. Drop `.woff2` files at the fixed convention path `project/assets/fonts/heading-600.woff2` and `heading-700.woff2` (weights 600/700 only — enough for headings; body text stays system sans to limit self-hosted weight count).
+2. Set `theme.tokens.fontHeading` in the manifest, e.g. `"'Poppins', sans-serif"`.
+
+`Fonts.astro` (`src/core/components/seo/`) declares the `@font-face` rules only when `fontHeading` is set — clients that skip this get zero extra markup and zero network requests. Fonts are always self-hosted (no Google Fonts `<link>`, no `@fontsource` npm package) to keep the site fully static and dependency-free.
 
 ## Sections
 
