@@ -27,8 +27,8 @@ El usuario ya está dentro del menú, por lo que **"Ver menú" no es un CTA** de
 - Categorías del menú
 - Productos y precios
 - Navegación sencilla entre categorías
-- Buscador, solo si aporta valor real con el tamaño actual del menú (~61 productos — probablemente sí aporta valor; decisión de diseño para la siguiente sesión)
-- Productos destacados, siempre que estén confirmados (actualmente **no** hay ningún producto marcado como destacado/insignia en la fuente de datos — pendiente de validar, ver [decisions.md](./decisions.md))
+- Buscador, solo si aporta valor real con el tamaño actual del menú (63 productos — probablemente sí aporta valor; decisión de diseño para la siguiente sesión)
+- Productos destacados (**confirmados** 2026-07-12 vía Uber Eats: Cappuccino, Cappuccino Especial Caramelo, Mocaccino, Taro Latte, Iced Taro Latte, Malteada de Vainilla, Croissant — ver [decisions.md](./decisions.md))
 - Horarios
 - Dirección
 - Google Maps
@@ -63,4 +63,4 @@ El brief original de negocio marca "Reseñas" como fuera del MVP, mientras que d
 - [`docs/discovery.md`](./discovery.md)
 - [`docs/buyer-persona.md`](./buyer-persona.md)
 - [`docs/decisions.md`](./decisions.md)
-- [`src/content/menu.json`](../src/content/menu.json)
+- [`project/content/products.json`](../project/content/products.json) (fuente única del menú)

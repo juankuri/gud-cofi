@@ -1,6 +1,6 @@
 # Discovery — GUD COFI
 
-> Fuente: `bussines/Gud Cofi/Discovery ...md` y `bussines/Gud Cofi/menu json ...md` (carpeta eliminada tras esta migración; ver [decisions.md](./decisions.md)).
+> Fuente: `bussines/Gud Cofi/Discovery ...md` y `bussines/Gud Cofi/menu json ...md` (carpeta eliminada tras esta migración; ver [decisions.md](./decisions.md)). Dirección, horario, calificación, rango de edad y productos destacados fueron validados directamente por el cliente el 2026-07-12 (capturas de Google Maps y Uber Eats).
 > Última actualización: 2026-07-12.
 
 ## Información general
@@ -11,7 +11,7 @@
 | Tipo de negocio | Cafetería |
 | Industria | Food & Beverage · Coffee Shop |
 | Región | Ciudad del Carmen, Campeche, México |
-| Público objetivo | Jóvenes y adultos (20–40 años) — ver conflicto de rango en [buyer-persona.md](./buyer-persona.md) |
+| Público objetivo | Jóvenes, 21–35 años (confirmado por el cliente; reemplaza los rangos estimados previos — ver [buyer-persona.md](./buyer-persona.md)) |
 | Ticket promedio | $100–200 MXN |
 | Idioma | Español |
 | Etapa | Negocio establecido |
@@ -25,9 +25,8 @@ Objetivos secundarios: mostrar menú completo, mostrar bebidas destacadas, mostr
 
 ## Dirección
 
-**⚠️ Pendiente de validar — dos fuentes distintas y no idénticas:**
+**Confirmada por el cliente** (versión Discovery, correcta según visita en persona):
 
-Discovery (versión más completa):
 ```
 Frente a Unidad Deportiva
 Avenida Nardos esquina Margarita
@@ -37,16 +36,11 @@ Ciudad del Carmen, Campeche
 México
 ```
 
-menu.json (versión corta, omite "Puente de la Unidad", incluye artefacto "LATAM" probablemente de exportación de Google Maps):
-```
-Frente A Unidad Deportiva Avenida Nardos, Margarita Esquina, Ciudad Del Carmen, LATAM 24154
-```
+La versión corta de `menu.json` (con artefacto "LATAM" de exportación de Google Maps) queda descartada.
 
 ## Horario
 
-**⚠️ Pendiente de validar — conflicto entre dos fuentes:**
-
-Discovery (tabla día por día):
+**Confirmado por el cliente** (captura de Google Maps, coincide con la tabla original de Discovery):
 
 | Día | Horario |
 |---|---|
@@ -58,9 +52,7 @@ Discovery (tabla día por día):
 | Sábado | 8:00 AM – 10:00 PM |
 | Domingo | 4:00 PM – 10:00 PM |
 
-menu.json (string único, sin distinción por día): `8:15 a.m. – 9:45 p.m.`
-
-Debe confirmarse con el negocio antes de publicar horario en el sitio.
+El string de `menu.json` (`8:15 a.m. – 9:45 p.m.`) queda descartado como dato desactualizado/artefacto de exportación.
 
 ## Contacto
 
@@ -77,14 +69,13 @@ Debe confirmarse con el negocio antes de publicar horario en el sitio.
 | Instagram | @gudcofi_cafeteria (314 seguidores, 117 publicaciones al momento del discovery) |
 | Facebook | https://www.facebook.com/goodcoffeecafeteria |
 | Google Maps | https://www.google.com/maps/place/GUD+COFI,+cafetería./@18.6580931,-91.7995882,17z |
+| Uber Eats | Confirmado como plataforma de entrega activa (capturas del cliente muestran el listado real de GUD COFI en Uber Eats) |
 
-**Rating — Pendiente de validar, dos fuentes conflictivas:**
-- Discovery: 4.9 ★, "Excelente percepción de servicio" (sin conteo de reseñas).
-- menu.json: rating 5.0, 2 reseñas.
+**Rating — confirmado por el cliente:** 4.9 ★ (15 reseñas), rango de precio $100–200, categoría "Cafetería" (captura de Google Maps). El dato de `menu.json` (5.0★/2 reseñas) queda descartado como desactualizado.
 
 ## Servicios — modalidades
 
-Consumo en el lugar · Para llevar · Entrega a domicilio · Servicio a la mesa.
+Consumo en el lugar · Para llevar · Entrega a domicilio (confirmado vía Uber Eats) · Servicio a la mesa.
 
 ## Instalaciones
 
@@ -122,15 +113,17 @@ Calidad, calidez humana, comunidad, orgullo local, cercanía.
 
 ## Identidad visual
 
-**⚠️ Pendiente de validar.** Se mencionan como existentes: logo, mascota, fotografías del local/bebidas/equipo/clientes — pero no se incluyó ningún archivo de logo, código de color ni referencia visual concreta. No hay paleta de marca confirmada.
+Logo confirmado e incorporado: `project/assets/logo.svg` — mascota ilustrada (taza de café sonriente) + wordmark "GUD COFI" en dos líneas, tipografía condensada/bold, paleta crema (`#EDE0C8`-ish) sobre fondo negro. Paleta de color exacta para theme tokens (`theme.tokens.colorPrimary`/`colorAccent`) sigue sin definirse formalmente — pendiente.
 
 ## Categorías de menú (alto nivel)
 
-Bebidas calientes · Bebidas frías · Frappés · Alimentos. El menú detallado con precios vive en [`src/content/menu.json`](../src/content/menu.json).
+Bebidas calientes · Bebidas frías · Frappés · Alimentos. El menú detallado con precios vive en [`project/content/products.json`](../project/content/products.json) — fuente única de verdad del menú (ver [decisions.md](./decisions.md)).
 
-**⚠️ Pendiente de validar:** Discovery menciona "Bocadillos, Aperitivos, Postres" y "Dirty Chai" como parte de la oferta, pero ninguno tiene precio ni aparece en el menú real (`menu.json`) — no existen como productos concretos todavía.
+Productos destacados/favoritos confirmados vía capturas de Uber Eats: Cappuccino, Cappuccino Especial (Caramelo), Mocaccino, Taro Latte, Iced Taro Latte, Malteada de Vainilla, Croissant — marcados `featured: true` en `products.json`.
 
-## Información pendiente (marcada explícitamente en la fuente original)
+**⚠️ Pendiente de validar:** Discovery menciona "Bocadillos, Aperitivos, Postres" y "Dirty Chai" como parte de la oferta, pero ninguno tiene precio ni aparece en el menú real — no existen como productos concretos todavía.
+
+## Información pendiente (actualizado 2026-07-12)
 
 - Email de contacto
 - Confirmar si WhatsApp usa el mismo número que el teléfono
@@ -138,4 +131,4 @@ Bebidas calientes · Bebidas frías · Frappés · Alimentos. El menú detallado
 - Promociones permanentes
 - Historia del negocio
 - Fecha de fundación
-- Archivos originales del logo
+- Paleta de color de marca exacta (hex) para `theme.tokens`

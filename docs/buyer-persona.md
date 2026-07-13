@@ -13,7 +13,7 @@ Nombre representativo, no una persona real específica.
 
 | Campo | Descripción |
 |---|---|
-| Edad principal | 22–35 años (hipótesis basada en estadísticas generales de uso de internet en México, **no** dato específico de GUD COFI — nótese el conflicto con el rango 20–40 años de [discovery.md](./discovery.md)) |
+| Edad principal | 21–35 años (**confirmado por el cliente** el 2026-07-12, reemplaza las hipótesis previas de 20–40 y 22–35 — ver [discovery.md](./discovery.md)) |
 | Ubicación | Ciudad del Carmen |
 | Ocupación | Estudiante universitaria, profesionista, empleada administrativa, emprendedora o trabajadora remota |
 | Nivel de ingresos | Medio |

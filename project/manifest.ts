@@ -16,6 +16,7 @@ export const manifest: ProjectManifest = {
     tagline: 'Cafetería en Ciudad del Carmen',
     description:
       'GUD COFI ofrece café de calidad real en un ambiente cálido y cercano, donde las personas pueden disfrutar una buena bebida, trabajar, conversar o compartir con amigos.',
+    logo: '/logo.svg',
   },
 
   contact: {
@@ -30,8 +31,7 @@ export const manifest: ProjectManifest = {
   },
 
   location: {
-    // Dirección más completa de docs/discovery.md; hay una versión corta en
-    // conflicto proveniente de la exportación de Google Maps (ver docs).
+    // Dirección confirmada por el cliente (docs/discovery.md).
     address:
       'Frente a Unidad Deportiva, Avenida Nardos esquina Margarita, Puente de la Unidad, 24154, Ciudad del Carmen, Campeche, México',
     googleMapsUrl:
@@ -56,7 +56,9 @@ export const manifest: ProjectManifest = {
 
   sections: [
     { id: 'hero' },
+    { id: 'trust' },
     { id: 'category-nav' },
+    { id: 'featured-products', heading: 'Los Favoritos' },
     { id: 'product-menu', heading: 'Nuestro Menú' },
     { id: 'gallery' },
     { id: 'schedule', heading: 'Horario' },
