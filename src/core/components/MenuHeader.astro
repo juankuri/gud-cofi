@@ -10,6 +10,7 @@ import QuickActions from './ui/QuickActions.astro';
 const manifest = getManifest();
 const { business, cta } = manifest;
 const allActions = [cta.primary, ...(cta.actions ?? [])];
+const headerMark = business.logoMark ?? business.logo;
 
 const schedule = await loadSchedule();
 const open = isOpenNow(schedule);
@@ -19,7 +20,7 @@ const open = isOpenNow(schedule);
   <input type="checkbox" id="menu-actions-toggle" class="menu-header__checkbox" />
   <div class="menu-header__bar">
     <div class="menu-header__identity">
-      {business.logo && <img src={business.logo} alt="" class="menu-header__logo" width="32" height="32" />}
+      {headerMark && <img src={headerMark} alt="" class="menu-header__logo" width="40" height="40" />}
       <span class="menu-header__name">{business.name}</span>
       {open !== null && (
         <span class:list={['menu-header__status', { 'menu-header__status--closed': !open }]}>
@@ -63,8 +64,8 @@ const open = isOpenNow(schedule);
   }
 
   .menu-header__logo {
-    width: 2rem;
-    height: 2rem;
+    width: 2.5rem;
+    height: 2.5rem;
     object-fit: contain;
     flex-shrink: 0;
   }

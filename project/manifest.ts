@@ -27,6 +27,7 @@ export const manifest: ProjectManifest = {
     description:
       'GUD COFI ofrece café de calidad real en un ambiente cálido y cercano, donde las personas pueden disfrutar una buena bebida, trabajar, conversar o compartir con amigos.',
     logo: '/logo.svg',
+    logoMark: '/logo-mark.svg',
   },
 
   contact: {

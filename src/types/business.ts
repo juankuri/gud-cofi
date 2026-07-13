@@ -2,7 +2,11 @@ export interface BusinessIdentity {
   name: string;
   tagline: string;
   description: string;
+  /** Full logo lockup (mark + wordmark). */
   logo?: string;
+  /** Compact square mark (icon only, no wordmark) for tight spots like the
+   * menu header. Falls back to `logo` when omitted. */
+  logoMark?: string;
   image?: string;
 }
 
