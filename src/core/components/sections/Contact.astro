@@ -6,7 +6,7 @@ const manifest = getManifest();
 const { contact, location, cta } = manifest;
 const heading = getSectionHeading('contact');
 const subtitle = getSectionSubtitle('contact');
-const allActions = [cta.primary, ...(cta.actions ?? [])];
+const allActions = [cta.secondary ?? cta.primary, ...(cta.actions ?? [])];
 ---
 
 <section class="contact section section--alt" id="contact" aria-labelledby="contact-heading">

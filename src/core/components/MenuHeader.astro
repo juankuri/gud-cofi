@@ -9,7 +9,9 @@ import QuickActions from './ui/QuickActions.astro';
 
 const manifest = getManifest();
 const { business, cta } = manifest;
-const allActions = [cta.primary, ...(cta.actions ?? [])];
+// Utility actions lead with the location CTA (secondary), not the hero's
+// "Ver menú" primary — jumping to the menu isn't useful from this panel.
+const allActions = [cta.secondary ?? cta.primary, ...(cta.actions ?? [])];
 const headerMark = business.logoMark ?? business.logo;
 
 const schedule = await loadSchedule();

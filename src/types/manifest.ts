@@ -10,7 +10,7 @@ export interface CTAConfig {
   type: 'whatsapp' | 'link' | 'share';
   url?: string;
   /** Icon key rendered by QuickActions.astro; falls back to `type` if omitted. */
-  icon?: 'whatsapp' | 'phone' | 'map' | 'instagram' | 'delivery' | 'share' | 'link';
+  icon?: 'whatsapp' | 'phone' | 'map' | 'instagram' | 'delivery' | 'share' | 'link' | 'menu';
 }
 
 export interface ProjectManifest {
@@ -26,7 +26,11 @@ export interface ProjectManifest {
   seo: SEOConfig;
   sections: SectionEntry[];
   cta: {
+    /** Lead CTA (filled) — the hero's main call to action. */
     primary: CTAConfig;
+    /** Secondary CTA (outline), shown next to primary in the hero and as
+     * the first utility action in the header/contact lists. */
+    secondary?: CTAConfig;
     /** Additional quick actions, e.g. shown in a menu-tier header panel. */
     actions?: CTAConfig[];
   };

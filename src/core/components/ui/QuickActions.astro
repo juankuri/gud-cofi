@@ -9,11 +9,20 @@ import { getManifest, getCTAHref } from '../../utils/manifest';
 interface Props {
   items: CTAConfig[];
   variant?: 'buttons' | 'list';
+  /** How many leading items render filled (btn--primary); the rest render
+   * as outline (btn--outline). Defaults to all filled. */
+  primaryCount?: number;
   class?: string;
 }
 
-const { items, variant = 'buttons', class: className = '' } = Astro.props;
+const { items, variant = 'buttons', primaryCount = Infinity, class: className = '' } = Astro.props;
 const manifest = getManifest();
+
+// Links that stay in the same tab (in-page anchors and tel: dialers).
+const isSameTab = (cta: CTAConfig) =>
+  cta.url?.startsWith('#') || cta.url?.startsWith('tel:');
+
+const btnClass = (i: number) => (i < primaryCount ? 'btn--primary' : 'btn--outline');
 
 // Stroke-based line icons (Lucide / Tabler, open-source) for a consistent
 // modern look. Rendered inside an SVG with fill:none + stroke:currentColor.
@@ -28,6 +37,8 @@ const ICONS: Record<string, string> = {
     '<path d="M2 16a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M16 16a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M7.5 14h5l4 -4h-10.5m1.5 4l4 -4"/><path d="M13 6h2l1.5 3l2 4"/>',
   share:
     '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>',
+  menu:
+    '<line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/>',
   link:
     '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
 };
@@ -39,18 +50,18 @@ function iconFor(cta: CTAConfig): string {
 
 <div class:list={['quick-actions', `quick-actions--${variant}`, className]}>
   {
-    items.map((cta) =>
+    items.map((cta, i) =>
       cta.type === 'share' ? (
-        <button type="button" class="btn btn--primary quick-actions__item" data-share aria-label={cta.label}>
+        <button type="button" class:list={['btn', btnClass(i), 'quick-actions__item']} data-share aria-label={cta.label}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={iconFor(cta)} />
           {cta.label}
         </button>
       ) : (
         <a
           href={getCTAHref(cta, manifest)}
-          target={cta.type === 'link' && cta.url?.startsWith('tel:') ? undefined : '_blank'}
+          target={isSameTab(cta) ? undefined : '_blank'}
           rel="noopener noreferrer"
-          class="btn btn--primary quick-actions__item"
+          class:list={['btn', btnClass(i), 'quick-actions__item']}
           aria-label={cta.label}
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={iconFor(cta)} />

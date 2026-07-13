@@ -21,7 +21,7 @@ export const manifest: ProjectManifest = {
     // Copy aprobado por el cliente (2026-07-13).
     tagline: 'Tu cafetería en Ciudad del Carmen',
     description:
-      'Te ofrecemos un lugar tranquilo y cálido para venir a disfrutar de una buena bebida, conversar o compartir con amigos.',
+      'Café, bebidas y postres en un ambiente tranquilo para disfrutar o trabajar.',
     logo: '/logo.svg',
     logoMark: '/logo-mark.svg',
     // Marca de agua de prototipo — quitar en producción.
@@ -92,15 +92,21 @@ export const manifest: ProjectManifest = {
   ],
 
   cta: {
+    // Lidera con el menú (es lo que vende el producto), no con la ubicación.
     primary: {
+      label: 'Ver menú',
+      type: 'link',
+      url: '#product-menu',
+      icon: 'menu',
+    },
+    secondary: {
       label: 'Cómo llegar',
       type: 'link',
       url: GOOGLE_MAPS_URL,
       icon: 'map',
     },
-    // Resto de las 5 acciones del brief (docs/product-brief.md) — sin
-    // WhatsApp: confirmado que no existe como canal separado
-    // (docs/decisions.md).
+    // Acciones del brief (docs/product-brief.md) — sin WhatsApp (no existe
+    // como canal, docs/decisions.md) ni Llamar (removido a pedido).
     actions: [
       { label: 'Pedir a domicilio', type: 'link', url: UBER_EATS_URL, icon: 'delivery' },
       { label: 'Ver Instagram', type: 'link', url: INSTAGRAM_URL, icon: 'instagram' },
