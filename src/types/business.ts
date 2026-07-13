@@ -29,6 +29,9 @@ export type SocialPlatform =
   | 'tiktok'
   | 'youtube'
   | 'twitter'
-  | 'linkedin';
+  | 'linkedin'
+  | 'ubereats'
+  | 'rappi'
+  | 'didi';
 
 export type SocialLinks = Partial<Record<SocialPlatform, string>>;

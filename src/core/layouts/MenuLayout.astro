@@ -4,6 +4,7 @@ import { getThemeStyle } from '../utils/manifest';
 import Head from '../components/seo/Head.astro';
 import SchemaOrg from '../components/seo/SchemaOrg.astro';
 import Fonts from '../components/seo/Fonts.astro';
+import MenuHeader from '../components/MenuHeader.astro';
 
 interface Props {
   manifest: ProjectManifest;
@@ -24,6 +25,7 @@ const tokenOverrides = getThemeStyle(theme.tokens);
   </head>
   <body style={tokenOverrides || undefined}>
     <div class="menu-shell">
+      <MenuHeader />
       <main>
         <slot />
       </main>
@@ -34,6 +36,7 @@ const tokenOverrides = getThemeStyle(theme.tokens);
 
 <style>
   .menu-shell {
+    position: relative;
     max-width: 480px;
     margin-inline: auto;
     min-height: 100dvh;

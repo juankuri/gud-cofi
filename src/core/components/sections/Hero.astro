@@ -1,6 +1,6 @@
 ---
 import { getManifest } from '../../utils/manifest';
-import WhatsAppCTA from '../ui/WhatsAppCTA.astro';
+import QuickActions from '../ui/QuickActions.astro';
 
 const manifest = getManifest();
 const { business } = manifest;
@@ -25,7 +25,7 @@ const hasImage = Boolean(business.image);
       <p class="hero__tagline">{business.tagline}</p>
       <p class="hero__description">{business.description}</p>
       <div class="hero__actions">
-        <WhatsAppCTA />
+        <QuickActions items={[manifest.cta.primary]} />
       </div>
     </div>
   </div>

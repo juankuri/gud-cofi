@@ -34,6 +34,16 @@ export function getWhatsAppUrl(manifest: ProjectManifest): string {
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
 
+/** Resolves the href for a CTA of type 'whatsapp' | 'link'. Type 'share'
+ * has no href — it's handled client-side via the Web Share API. */
+export function getCTAHref(
+  cta: { type: string; url?: string },
+  manifest: ProjectManifest
+): string {
+  if (cta.type === 'whatsapp') return getWhatsAppUrl(manifest);
+  return cta.url ?? '#';
+}
+
 const defaultHeadings: Record<SectionId, string> = {
   hero: '',
   trust: '',

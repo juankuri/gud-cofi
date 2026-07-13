@@ -1,11 +1,12 @@
 ---
 import { getManifest, getSectionHeading, getSectionSubtitle } from '../../utils/manifest';
-import WhatsAppCTA from '../ui/WhatsAppCTA.astro';
+import QuickActions from '../ui/QuickActions.astro';
 
 const manifest = getManifest();
-const { contact, location } = manifest;
+const { contact, location, cta } = manifest;
 const heading = getSectionHeading('contact');
 const subtitle = getSectionSubtitle('contact');
+const allActions = [cta.primary, ...(cta.actions ?? [])];
 ---
 
 <section class="contact section section--alt" id="contact" aria-labelledby="contact-heading">
@@ -16,7 +17,7 @@ const subtitle = getSectionSubtitle('contact');
     </div>
     <div class="contact__content">
       <div class="contact__cta">
-        <WhatsAppCTA />
+        <QuickActions items={allActions} variant="list" />
       </div>
       <div class="contact__info">
         {contact.phone && (

@@ -1,0 +1,127 @@
+---
+// Compact top bar for the menu tier: logo/name + a hamburger that reveals
+// the CTA panel (cta.primary + cta.actions). Structural chrome, not a
+// manifest.sections entry — every menu-tier page gets it, same as Footer.
+import { getManifest } from '../utils/manifest';
+import QuickActions from './ui/QuickActions.astro';
+
+const manifest = getManifest();
+const { business, cta } = manifest;
+const allActions = [cta.primary, ...(cta.actions ?? [])];
+---
+
+<header class="menu-header">
+  <input type="checkbox" id="menu-actions-toggle" class="menu-header__checkbox" />
+  <div class="menu-header__bar">
+    <div class="menu-header__identity">
+      {business.logo && <img src={business.logo} alt="" class="menu-header__logo" width="32" height="32" />}
+      <span class="menu-header__name">{business.name}</span>
+    </div>
+    <label for="menu-actions-toggle" class="menu-header__hamburger" aria-label="Abrir acciones rápidas">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
+  </div>
+  <label for="menu-actions-toggle" class="menu-header__overlay" aria-hidden="true"></label>
+  <div class="menu-header__panel">
+    <QuickActions items={allActions} variant="list" />
+  </div>
+</header>
+
+<style>
+  .menu-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: var(--color-bg);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+
+  .menu-header__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  .menu-header__identity {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    min-width: 0;
+  }
+
+  .menu-header__logo {
+    width: 2rem;
+    height: 2rem;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .menu-header__name {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: var(--text-lg);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .menu-header__checkbox {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .menu-header__hamburger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .menu-header__hamburger span {
+    display: block;
+    height: 2px;
+    background-color: var(--color-text);
+    border-radius: var(--radius-full);
+  }
+
+  .menu-header__overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-base);
+    z-index: 40;
+  }
+
+  .menu-header__panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(20rem, 85vw);
+    background-color: var(--color-card-bg);
+    padding: calc(var(--space-2xl) + 2.5rem) var(--space-lg) var(--space-lg);
+    transform: translateX(100%);
+    transition: transform var(--transition-base);
+    z-index: 45;
+    overflow-y: auto;
+  }
+
+  .menu-header__checkbox:checked ~ .menu-header__overlay {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .menu-header__checkbox:checked ~ .menu-header__panel {
+    transform: translateX(0);
+  }
+</style>

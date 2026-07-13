@@ -1,6 +1,12 @@
 ---
 import { getManifest } from '../utils/manifest';
 
+// Platforms whose display name isn't just a capitalized key.
+const PLATFORM_LABELS: Record<string, string> = {
+  ubereats: 'Uber Eats',
+  didi: 'DiDi',
+};
+
 const manifest = getManifest();
 const { business, social, labels } = manifest;
 const year = new Date().getFullYear();
@@ -16,7 +22,7 @@ const socialEntries = social ? Object.entries(social).filter(([, url]) => url) :
       <nav class="footer__social" aria-label="Redes sociales">
         {socialEntries.map(([platform, url]) => (
           <a href={url} target="_blank" rel="noopener noreferrer" aria-label={platform}>
-            {platform.charAt(0).toUpperCase() + platform.slice(1)}
+            {PLATFORM_LABELS[platform] ?? platform.charAt(0).toUpperCase() + platform.slice(1)}
           </a>
         ))}
       </nav>

@@ -1,0 +1,108 @@
+---
+// Generic CTA renderer: draws one or more CTAConfig entries as buttons.
+// Replaces the old WhatsAppCTA.astro (which always showed a WhatsApp icon
+// even for non-WhatsApp CTAs). Icon is resolved from `icon`, falling back
+// to `type`, so it always matches what the button actually does.
+import type { CTAConfig } from '../../../types/manifest';
+import { getManifest, getCTAHref } from '../../utils/manifest';
+
+interface Props {
+  items: CTAConfig[];
+  variant?: 'buttons' | 'list';
+  class?: string;
+}
+
+const { items, variant = 'buttons', class: className = '' } = Astro.props;
+const manifest = getManifest();
+
+const ICONS: Record<string, string> = {
+  whatsapp:
+    '<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>',
+  phone:
+    '<path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24 11.36 11.36 0 003.56.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.56 1 1 0 01-.25 1.02l-2.2 2.21z"/>',
+  map:
+    '<path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/>',
+  instagram:
+    '<path d="M12 2c2.72 0 3.06.01 4.12.06 1.06.05 1.79.22 2.43.47.66.26 1.22.6 1.77 1.15.55.55.9 1.11 1.15 1.77.25.64.42 1.37.47 2.43.05 1.06.06 1.4.06 4.12s-.01 3.06-.06 4.12c-.05 1.06-.22 1.79-.47 2.43a4.9 4.9 0 01-1.15 1.77 4.9 4.9 0 01-1.77 1.15c-.64.25-1.37.42-2.43.47-1.06.05-1.4.06-4.12.06s-3.06-.01-4.12-.06c-1.06-.05-1.79-.22-2.43-.47a4.9 4.9 0 01-1.77-1.15 4.9 4.9 0 01-1.15-1.77c-.25-.64-.42-1.37-.47-2.43C2.01 15.06 2 14.72 2 12s.01-3.06.06-4.12c.05-1.06.22-1.79.47-2.43.26-.66.6-1.22 1.15-1.77A4.9 4.9 0 015.45 2.53c.64-.25 1.37-.42 2.43-.47C8.94 2.01 9.28 2 12 2zm0 1.8c-2.67 0-2.99.01-4.04.06-.87.04-1.34.18-1.65.3-.42.16-.71.35-1.02.66-.31.31-.5.6-.66 1.02-.12.31-.26.78-.3 1.65C4.28 8.7 4.27 9.02 4.27 12s.01 3.3.06 4.35c.04.87.18 1.34.3 1.65.16.42.35.71.66 1.02.31.31.6.5 1.02.66.31.12.78.26 1.65.3 1.05.05 1.37.06 4.04.06s2.99-.01 4.04-.06c.87-.04 1.34-.18 1.65-.3.42-.16.71-.35 1.02-.66.31-.31.5-.6.66-1.02.12-.31.26-.78.3-1.65.05-1.05.06-1.37.06-4.35s-.01-3.3-.06-4.35c-.04-.87-.18-1.34-.3-1.65a2.75 2.75 0 00-.66-1.02 2.75 2.75 0 00-1.02-.66c-.31-.12-.78-.26-1.65-.3C14.99 3.81 14.67 3.8 12 3.8zm0 3.05a5.15 5.15 0 110 10.3 5.15 5.15 0 010-10.3zm0 1.8a3.35 3.35 0 100 6.7 3.35 3.35 0 000-6.7zm5.35-2a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z"/>',
+  delivery:
+    '<path d="M6 2l1.5 4h9L18 2h2l-2 5.5V19a2 2 0 01-2 2H8a2 2 0 01-2-2V7.5L4 2h2zm2 7v10h8V9H8z"/>',
+  share:
+    '<path d="M18 8a3 3 0 10-2.83-4H15a3 3 0 00-.09 1.32l-6.03 3.52a3 3 0 100 4.32l6.03 3.52A3 3 0 1015 15.68l-6.03-3.52a3 3 0 000-.32L15 8.32c.31.13.65.2 1 .2z"/>',
+  link:
+    '<path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h5v2H5v12h12v-5h2v5a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/>',
+};
+
+function iconFor(cta: CTAConfig): string {
+  return ICONS[cta.icon ?? cta.type] ?? ICONS.link;
+}
+---
+
+<div class:list={['quick-actions', `quick-actions--${variant}`, className]}>
+  {
+    items.map((cta) =>
+      cta.type === 'share' ? (
+        <button type="button" class="btn btn--primary quick-actions__item" data-share aria-label={cta.label}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" set:html={iconFor(cta)} />
+          {cta.label}
+        </button>
+      ) : (
+        <a
+          href={getCTAHref(cta, manifest)}
+          target={cta.type === 'link' && cta.url?.startsWith('tel:') ? undefined : '_blank'}
+          rel="noopener noreferrer"
+          class="btn btn--primary quick-actions__item"
+          aria-label={cta.label}
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" set:html={iconFor(cta)} />
+          {cta.label}
+        </a>
+      )
+    )
+  }
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const shareData = { title: document.title, url: window.location.href };
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+        } catch {
+          // user cancelled — no-op
+        }
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(shareData.url);
+        const original = btn.textContent;
+        btn.textContent = 'Enlace copiado';
+        setTimeout(() => {
+          btn.textContent = original;
+        }, 2000);
+      } catch {
+        // clipboard unavailable — silently no-op, link is still visible in the address bar
+      }
+    });
+  });
+</script>
+
+<style>
+  .quick-actions--buttons {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+  }
+
+  .quick-actions--list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .quick-actions--list .quick-actions__item {
+    justify-content: flex-start;
+    width: 100%;
+  }
+</style>

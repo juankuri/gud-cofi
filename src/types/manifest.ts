@@ -7,8 +7,10 @@ export type ProjectTier = 'menu' | 'landing';
 
 export interface CTAConfig {
   label: string;
-  type: 'whatsapp' | 'link';
+  type: 'whatsapp' | 'link' | 'share';
   url?: string;
+  /** Icon key rendered by QuickActions.astro; falls back to `type` if omitted. */
+  icon?: 'whatsapp' | 'phone' | 'map' | 'instagram' | 'delivery' | 'share' | 'link';
 }
 
 export interface ProjectManifest {
@@ -25,6 +27,8 @@ export interface ProjectManifest {
   sections: SectionEntry[];
   cta: {
     primary: CTAConfig;
+    /** Additional quick actions, e.g. shown in a menu-tier header panel. */
+    actions?: CTAConfig[];
   };
   labels?: {
     footer?: string;

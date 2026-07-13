@@ -2,6 +2,16 @@ import type { ProjectManifest } from '../src/types/manifest';
 
 // Datos confirmados en docs/discovery.md. Campos sin dato confirmado se
 // dejan pendientes ahí (docs/discovery.md) en vez de inventarse aquí.
+
+// Constantes compartidas por más de un campo del manifest, para no repetir
+// el mismo valor en dos lugares (ej. Google Maps aparece en `location` y en
+// `cta.primary`; Uber Eats en `social` y en `cta.actions`).
+const GOOGLE_MAPS_URL =
+  'https://www.google.com/maps/place/GUD+COFI,+cafetería./@18.6580931,-91.7995882,17z';
+const UBER_EATS_URL = 'https://www.ubereats.com/mx/store/gud-cofi/yTd7EVX5X_G8DBoyHe3kKA';
+const INSTAGRAM_URL = 'https://instagram.com/gudcofi_cafeteria';
+const PHONE_TEL = 'tel:+529382555879';
+
 export const manifest: ProjectManifest = {
   project: {
     id: 'gud-cofi',
@@ -34,13 +44,15 @@ export const manifest: ProjectManifest = {
     // Dirección confirmada por el cliente (docs/discovery.md).
     address:
       'Frente a Unidad Deportiva, Avenida Nardos esquina Margarita, Puente de la Unidad, 24154, Ciudad del Carmen, Campeche, México',
-    googleMapsUrl:
-      'https://www.google.com/maps/place/GUD+COFI,+cafetería./@18.6580931,-91.7995882,17z',
+    googleMapsUrl: GOOGLE_MAPS_URL,
   },
 
   social: {
-    instagram: 'https://instagram.com/gudcofi_cafeteria',
+    instagram: INSTAGRAM_URL,
     facebook: 'https://www.facebook.com/goodcoffeecafeteria',
+    // Confirmado 2026-07-12 (docs/discovery.md) — también referenciado por
+    // cta.actions para el CTA "Pedir a domicilio".
+    ubereats: UBER_EATS_URL,
   },
 
   theme: {
@@ -80,7 +92,17 @@ export const manifest: ProjectManifest = {
     primary: {
       label: 'Cómo llegar',
       type: 'link',
-      url: 'https://www.google.com/maps/place/GUD+COFI,+cafetería./@18.6580931,-91.7995882,17z',
+      url: GOOGLE_MAPS_URL,
+      icon: 'map',
     },
+    // Resto de las 5 acciones del brief (docs/product-brief.md) — sin
+    // WhatsApp: confirmado que no existe como canal separado
+    // (docs/decisions.md).
+    actions: [
+      { label: 'Pedir a domicilio', type: 'link', url: UBER_EATS_URL, icon: 'delivery' },
+      { label: 'Llamar', type: 'link', url: PHONE_TEL, icon: 'phone' },
+      { label: 'Ver Instagram', type: 'link', url: INSTAGRAM_URL, icon: 'instagram' },
+      { label: 'Compartir menú', type: 'share', icon: 'share' },
+    ],
   },
 };
