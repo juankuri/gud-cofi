@@ -81,8 +81,9 @@ export const manifest: ProjectManifest = {
   sections: [
     { id: 'hero' },
     { id: 'trust' },
-    { id: 'category-nav' },
     { id: 'featured-products', heading: 'Los Favoritos' },
+    // category-nav es la barra sticky (búsqueda + chips); va pegada al menú.
+    { id: 'category-nav' },
     { id: 'product-menu', heading: 'Nuestro Menú' },
     // 'gallery' se retira hasta tener fotos reales de ambiente — mostrar los
     // placeholders grises en un menú de cara al cliente resta más de lo que
