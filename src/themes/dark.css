@@ -29,6 +29,7 @@
 /* --color-primary is a light cream in this preset, so anything using it as
    a background needs dark text instead of the usual white. */
 :root[data-theme='dark'] .btn--primary,
-:root[data-theme='dark'] .menu-item__badge {
+:root[data-theme='dark'] .menu-item__badge,
+:root[data-theme='dark'] .featured__badge {
   color: var(--color-bg);
 }

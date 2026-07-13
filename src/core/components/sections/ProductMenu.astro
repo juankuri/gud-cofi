@@ -37,22 +37,39 @@ const heading = getSectionHeading('product-menu');
           <p class="menu-category__note">{category.note}</p>
         )}
         <ul class="menu-category__list" role="list">
-          {category.products.map((product) => (
-            <li class="menu-item" data-search-text={product.name.toLowerCase()}>
-              <div class="menu-item__info">
+          {category.products.map((product) =>
+            product.image ? (
+              <li class="menu-item menu-item--card" data-search-text={product.name.toLowerCase()}>
+                <div class="menu-card__body">
+                  <p class="menu-item__name">
+                    {product.name}
+                    {product.badge && <span class="menu-item__badge">{product.badge}</span>}
+                  </p>
+                  {product.description && (
+                    <p class="menu-item__desc">{product.description}</p>
+                  )}
+                  <p class="menu-item__price">{product.price}</p>
+                </div>
+                <img
+                  class="menu-card__img"
+                  src={product.image}
+                  alt={product.name}
+                  loading="lazy"
+                  decoding="async"
+                  width="96"
+                  height="96"
+                />
+              </li>
+            ) : (
+              <li class="menu-item menu-item--row" data-search-text={product.name.toLowerCase()}>
                 <span class="menu-item__name">
                   {product.name}
-                  {product.badge && (
-                    <span class="menu-item__badge">{product.badge}</span>
-                  )}
+                  {product.badge && <span class="menu-item__badge">{product.badge}</span>}
                 </span>
-                {product.description && (
-                  <span class="menu-item__desc">{product.description}</span>
-                )}
-              </div>
-              <span class="menu-item__price">{product.price}</span>
-            </li>
-          ))}
+                <span class="menu-item__price">{product.price}</span>
+              </li>
+            )
+          )}
         </ul>
       </details>
     ))}
@@ -171,7 +188,12 @@ const heading = getSectionHeading('product-menu');
     margin-top: var(--space-md);
   }
 
-  .menu-item {
+  .menu-item[hidden] {
+    display: none;
+  }
+
+  /* Compact scannable row (products without an image) */
+  .menu-item--row {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
@@ -180,14 +202,36 @@ const heading = getSectionHeading('product-menu');
     border-bottom: var(--border-width) solid var(--color-border);
   }
 
-  .menu-item:last-child {
+  .menu-item--row:last-child {
     border-bottom: none;
   }
 
-  .menu-item__info {
+  /* Visual card (products with an image) — familiar delivery-app pattern */
+  .menu-item--card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding: var(--space-md);
+    margin-block: var(--space-sm);
+    background-color: var(--color-card-bg);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  .menu-card__body {
     display: flex;
     flex-direction: column;
     gap: var(--space-xs);
+    min-width: 0;
+  }
+
+  .menu-card__img {
+    width: 6rem;
+    height: 6rem;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: var(--radius-md);
   }
 
   .menu-item__name {

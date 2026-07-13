@@ -84,7 +84,9 @@ export const manifest: ProjectManifest = {
     { id: 'category-nav' },
     { id: 'featured-products', heading: 'Los Favoritos' },
     { id: 'product-menu', heading: 'Nuestro Menú' },
-    { id: 'gallery' },
+    // 'gallery' se retira hasta tener fotos reales de ambiente — mostrar los
+    // placeholders grises en un menú de cara al cliente resta más de lo que
+    // aporta. Re-agregar cuando el cliente entregue fotos del local.
     { id: 'schedule', heading: 'Horario' },
     { id: 'contact', subtitle: 'Visítanos o pide a domicilio' },
   ],
