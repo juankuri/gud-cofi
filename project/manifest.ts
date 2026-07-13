@@ -20,7 +20,6 @@ export const manifest: ProjectManifest = {
       'Así se ve un menú digital hecho a medida: café, bebidas y postres, listo para adaptarse a cualquier cafetería.',
     logo: '/logo-demo.svg',
     logoMark: '/logo-demo.svg',
-    disclaimer: 'Propuesta demostrativa no oficial',
   },
 
   contact: {
