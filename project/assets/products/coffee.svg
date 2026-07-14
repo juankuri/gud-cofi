@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="Café">
   <defs>
     <linearGradient id="cBg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#26201a"/>
-      <stop offset="1" stop-color="#17130f"/>
+      <stop offset="0" stop-color="#fdf8f2"/>
+      <stop offset="1" stop-color="#f0e4d5"/>
     </linearGradient>
   </defs>
   <rect width="400" height="300" fill="url(#cBg)"/>
-  <g transform="translate(140 90) scale(5)" fill="none" stroke="#d9c89a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="translate(140 90) scale(5)" fill="none" stroke="#8a5a3b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
     <path d="M10 2v2"/>
     <path d="M14 2v2"/>
     <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/>
