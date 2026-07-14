@@ -185,3 +185,7 @@ Ronda de cambios pedidos por el cliente sobre la versión de menú:
 
 ### Versión 'fotos'
 El cliente pidió una versión más visual con fotos reales para mostrarle, guardada aparte como 'fotos' (rama git). Ver esa rama para la variante con imágenes reales.
+
+## Prototipo neutro para primer contacto (2026-07-13)
+
+Se creó una variante neutral (rama `proposal/prototype`) para el primer acercamiento comercial con GUD COFI, previo a tener autorización explícita del negocio para usar su marca, información y menú reales. La versión personalizada completa se conserva por separado en la rama `gud-cofi/full-concept`, sin alterarse. La separación evita atribuir oficialmente el producto al negocio antes de esa autorización — ver [prototype.md](./prototype.md) para el detalle de qué se sustituyó.

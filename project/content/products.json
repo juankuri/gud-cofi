@@ -3,120 +3,21 @@
     "name": "Bebidas Calientes",
     "products": [
       {
-        "name": "Espresso",
-        "price": "$55"
+        "name": "Café clásico",
+        "description": "Café de grano recién preparado.",
+        "price": "Precio de ejemplo"
       },
       {
-        "name": "Americano",
-        "price": "$68"
-      },
-      {
-        "name": "Cappuccino",
-        "description": "Espresso con leche cremosa y espuma. Un clásico que nunca falla.",
-        "price": "$105",
+        "name": "Latte de la casa",
+        "description": "Espresso con leche cremosa y espuma.",
+        "price": "Precio de ejemplo",
         "image": "/products/coffee.svg",
         "featured": true,
-        "badge": "Favorito"
+        "badge": "Ejemplo"
       },
       {
-        "name": "Latte",
-        "price": "$105"
-      },
-      {
-        "name": "Cappuccino Especial (Crema Irlandesa)",
-        "price": "$115"
-      },
-      {
-        "name": "Cappuccino Especial (Vainilla)",
-        "price": "$115"
-      },
-      {
-        "name": "Cappuccino Especial (Caramelo)",
-        "description": "Cappuccino con un toque dulce de caramelo.",
-        "price": "$115",
-        "image": "/products/coffee.svg",
-        "featured": true,
-        "badge": "Favorito"
-      },
-      {
-        "name": "Cappuccino Especial (Avellana)",
-        "price": "$115"
-      },
-      {
-        "name": "Latte Especial (Crema Irlandesa)",
-        "price": "$115"
-      },
-      {
-        "name": "Latte Especial (Vainilla)",
-        "price": "$115"
-      },
-      {
-        "name": "Latte Especial (Caramelo)",
-        "price": "$115"
-      },
-      {
-        "name": "Latte Especial (Avellana)",
-        "price": "$115"
-      },
-      {
-        "name": "Mocaccino",
-        "description": "Café y chocolate en equilibrio, para los golosos.",
-        "price": "$134",
-        "image": "/products/coffee.svg",
-        "featured": true,
-        "badge": "Favorito"
-      },
-      {
-        "name": "Taro Latte",
-        "description": "Latte de taro, dulce y con ese color que enamora.",
-        "price": "$134",
-        "image": "/products/coffee.svg",
-        "featured": true,
-        "badge": "Favorito"
-      },
-      {
-        "name": "Matcha Latte",
-        "price": "$134"
-      },
-      {
-        "name": "Mazapán Latte",
-        "price": "$139"
-      },
-      {
-        "name": "Chocolate",
-        "price": "$112"
-      },
-      {
-        "name": "Chocolate Blanco",
-        "price": "$115"
-      },
-      {
-        "name": "Tisana de Frutos Rojos",
-        "price": "$115"
-      },
-      {
-        "name": "Té de Manzanilla",
-        "price": "$55"
-      },
-      {
-        "name": "Té de Canela a la Manzana",
-        "price": "$55"
-      },
-      {
-        "name": "Té de Cinnamon Apple Chai",
-        "price": "$55"
-      },
-      {
-        "name": "Té de Exotic Tropical Frutos",
-        "price": "$55"
-      },
-      {
-        "name": "Té de Mango Green Tea Chai",
-        "price": "$55"
-      },
-      {
-        "name": "Té Matcha Green Tea Mint",
-        "price": "$55"
+        "name": "Chocolate caliente",
+        "price": "Precio de ejemplo"
       }
     ]
   },
@@ -124,163 +25,20 @@
     "name": "Bebidas Frías",
     "products": [
       {
-        "name": "Americano",
-        "price": "$85"
+        "name": "Bebida fría de café",
+        "price": "Precio de ejemplo"
       },
       {
-        "name": "Iced Latte",
-        "price": "$125"
-      },
-      {
-        "name": "Iced Latte (Crema Irlandesa)",
-        "price": "$135"
-      },
-      {
-        "name": "Iced Latte (Vainilla)",
-        "price": "$135"
-      },
-      {
-        "name": "Iced Latte (Caramelo)",
-        "price": "$135"
-      },
-      {
-        "name": "Iced Latte (Avellana)",
-        "price": "$135"
-      },
-      {
-        "name": "Iced Mocaccino",
-        "price": "$135"
-      },
-      {
-        "name": "Iced Taro Latte",
-        "description": "Taro bien frío, cremoso y refrescante.",
-        "price": "$134",
+        "name": "Frappé de chocolate",
+        "description": "Batido con hielo, bien cremoso.",
+        "price": "Precio de ejemplo",
         "image": "/products/coffee.svg",
         "featured": true,
-        "badge": "Favorito"
+        "badge": "Ejemplo"
       },
       {
-        "name": "Iced Matcha Latte",
-        "price": "$134"
-      },
-      {
-        "name": "Iced Mazapán Latte",
-        "price": "$139"
-      },
-      {
-        "name": "Chocolate Frío",
-        "price": "$112"
-      },
-      {
-        "name": "Chocolate Blanco Frío",
-        "price": "$112"
-      },
-      {
-        "name": "Malteada de Chocolate",
-        "price": "$129"
-      },
-      {
-        "name": "Malteada de Vainilla",
-        "description": "Malteada cremosa de vainilla, para consentirte.",
-        "price": "$129",
-        "image": "/products/coffee.svg",
-        "featured": true,
-        "badge": "Favorito"
-      },
-      {
-        "name": "Smoothie de Mango",
-        "price": "$99"
-      },
-      {
-        "name": "Smoothie de Frutos Rojos",
-        "price": "$99"
-      },
-      {
-        "name": "Tisana de Frutos Rojos",
-        "price": "$119"
-      },
-      {
-        "name": "Agua Natural",
-        "price": "$31"
-      },
-      {
-        "name": "Coca-Cola",
-        "price": "$39"
-      },
-      {
-        "name": "Agua Mineral",
-        "price": "$39"
-      }
-    ]
-  },
-  {
-    "name": "Frappés",
-    "products": [
-      {
-        "name": "Frappé de Baileys",
-        "price": "$165"
-      },
-      {
-        "name": "Frappé de Café (Clásico)",
-        "description": "Frappé de café de verdad, batido con hielo y bien cremoso.",
-        "price": "$129",
-        "image": "/products/coffee.svg"
-      },
-      {
-        "name": "Frappé de Cajeta",
-        "price": "$129"
-      },
-      {
-        "name": "Frappé de Caramelo",
-        "price": "$129"
-      },
-      {
-        "name": "Frappé de Chocolate",
-        "price": "$119"
-      },
-      {
-        "name": "Frappé de Chocolate Blanco",
-        "price": "$129"
-      },
-      {
-        "name": "Frappé de Taro",
-        "price": "$134"
-      },
-      {
-        "name": "Frappé de Cookie Taro",
-        "price": "$139"
-      },
-      {
-        "name": "Frappé de Ferrero",
-        "price": "$145"
-      },
-      {
-        "name": "Frappé de Fresas con Crema",
-        "price": "$145"
-      },
-      {
-        "name": "Frappé de Matcha",
-        "price": "$135"
-      },
-      {
-        "name": "Frappé de Mazapán",
-        "price": "$139"
-      },
-      {
-        "name": "Frappé de Mocaccino",
-        "price": "$135"
-      },
-      {
-        "name": "Frappé de Oreo",
-        "price": "$139"
-      },
-      {
-        "name": "Frappé de Rompope",
-        "price": "$145"
-      },
-      {
-        "name": "Frappé de Vainilla",
-        "price": "$119"
+        "name": "Bebida frutal",
+        "price": "Precio de ejemplo"
       }
     ]
   },
@@ -290,14 +48,14 @@
       {
         "name": "Croissant",
         "description": "Crujiente por fuera, suave por dentro.",
-        "price": "$99",
+        "price": "Precio de ejemplo",
         "image": "/products/coffee.svg",
         "featured": true,
-        "badge": "Favorito"
+        "badge": "Ejemplo"
       },
       {
-        "name": "Chapata",
-        "price": "$145"
+        "name": "Postre de la casa",
+        "price": "Precio de ejemplo"
       }
     ]
   }
