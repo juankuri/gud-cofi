@@ -43,10 +43,10 @@ export const manifest: ProjectManifest = {
   theme: {
     preset: 'dark',
     tokens: {
-      colorPrimary: '#d9c89a',
-      colorAccent: '#c99a5b',
-      colorBackground: '#15120f',
-      colorText: '#f5efe6',
+      colorPrimary: '#e8e4dc',
+      colorAccent: '#7fa88f',
+      colorBackground: '#11151a',
+      colorText: '#f1efe9',
       fontHeading: "'Poppins', sans-serif",
     },
   },
